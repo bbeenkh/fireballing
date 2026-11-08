@@ -27,6 +27,7 @@
     "tailwind-merge": "catalog:"
   },
   "devDependencies": {
+    "@figma/code-connect": "^2.1.0",
     "@somefit/eslint-config": "workspace:*",
     "@somefit/typescript-config": "workspace:*",
     "@storybook/addon-ondevice-actions": "catalog:",

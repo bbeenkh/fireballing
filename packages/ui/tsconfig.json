@@ -4,7 +4,7 @@
     "noEmit": true,
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "types": ["nativewind/types"]
+    "types": ["nativewind/types", "@figma/code-connect/figma-types"]
   },
   "include": ["lib"],
   "exclude": [
