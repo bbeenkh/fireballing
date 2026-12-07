@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, type ViewProps } from 'react-native';
-import { twMerge } from 'tailwind-merge';
+import { twMerge } from '../../utils/twMerge';
 
 interface IStepIndicatorProps extends ViewProps {
   /** 총 단계 수 */
@@ -43,14 +43,14 @@ export function StepIndicator({
             <View
               className={twMerge(
                 'w-[8px] h-[8px] rounded-full',
-                isActive ? 'bg-[#8c39fb]' : 'bg-[#e3e3e3]',
+                isActive ? 'bg-primary' : 'bg-text-disabled',
               )}
             />
             {stepNum < totalSteps && (
               <View
                 className={twMerge(
                   'flex-1 h-[2px]',
-                  stepNum < currentStep ? 'bg-[#8c39fb]' : 'bg-[#e3e3e3]',
+                  stepNum < currentStep ? 'bg-primary' : 'bg-text-disabled',
                 )}
               />
             )}

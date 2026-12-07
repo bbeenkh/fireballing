@@ -6,7 +6,7 @@ import {
   type PressableProps,
   type ViewProps,
 } from 'react-native';
-import { twMerge } from 'tailwind-merge';
+import { twMerge } from '../../utils/twMerge';
 
 interface ISelectButtonProps extends PressableProps {
   /** 선택 상태 */
@@ -50,7 +50,7 @@ function SelectButton({
     <Pressable
       className={twMerge(
         'rounded-md px-md py-md flex-row items-center justify-between h-[52px]',
-        selected ? 'bg-[#f5edff] border border-[#8c39fb]' : 'bg-[#f5f5f5]',
+        selected ? 'bg-primary-light border border-primary' : 'bg-surface-dim',
         className,
       )}
       {...props}
@@ -59,8 +59,8 @@ function SelectButton({
         className={twMerge(
           'text-body-sm flex-1',
           selected
-            ? 'text-[#8c39fb] font-semibold'
-            : 'text-[#1a1a1a] font-medium',
+            ? 'text-primary font-semibold'
+            : 'text-text-primary font-medium',
         )}
       >
         {children}
@@ -86,7 +86,7 @@ function SelectButtonGroup({
   return (
     <View className={twMerge('gap-sm', className)} {...props}>
       {label && (
-        <Text className="text-detail font-semibold text-[#1a1a1a]">
+        <Text className="text-detail font-semibold text-text-primary">
           {label}
         </Text>
       )}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, type ViewProps } from 'react-native';
-import { twMerge } from 'tailwind-merge';
+import { twMerge } from '../../utils/twMerge';
 
 /**
  * 유형별 뱃지 종류
@@ -18,10 +18,10 @@ interface IBadgeProps extends ViewProps {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  star: 'bg-[#8c39fb]',
-  galaxy: 'bg-[#517be1]',
-  solar: 'bg-[#ff7d37]',
-  luna: 'bg-[#f3ca65]',
+  star: 'bg-primary',
+  galaxy: 'bg-badge-galaxy',
+  solar: 'bg-badge-solar',
+  luna: 'bg-badge-luna',
 };
 
 const variantLabels: Record<BadgeVariant, string> = {
@@ -55,7 +55,7 @@ export function Badge({ variant = 'star', className, ...props }: IBadgeProps) {
       )}
       {...props}
     >
-      <Text className="text-white text-detail font-semibold">
+      <Text className="text-on-primary text-detail font-semibold">
         {variantLabels[variant]}
       </Text>
     </View>

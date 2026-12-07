@@ -50,11 +50,13 @@ describe('Button', () => {
   describe('styleClass prop', () => {
     it('styleClass.root이 버튼 요소에 적용된다', () => {
       render(
-        <Button styleClass={{ root: 'bg-blue-500 text-white' }}>Button</Button>,
+        <Button styleClass={{ root: 'bg-blue-500 text-on-primary' }}>
+          Button
+        </Button>,
       );
       const button = screen.getByRole('button');
       expect(button).toHaveClass('bg-blue-500');
-      expect(button).toHaveClass('text-white');
+      expect(button).toHaveClass('text-on-primary');
     });
 
     it('styleClass prop 없이도 렌더링된다', () => {

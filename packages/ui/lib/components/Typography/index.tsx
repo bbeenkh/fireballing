@@ -21,16 +21,16 @@ interface ITypographyProps extends TextProps {
 }
 
 const variantStyles: Record<TypographyVariant, string> = {
-  h1: 'text-h1 text-[#1a1a1a]',
-  h2: 'text-h2 text-[#1a1a1a]',
-  h3: 'text-h3 text-[#1a1a1a]',
-  subtitle: 'text-subtitle text-[#1a1a1a]',
-  body: 'text-body text-[#1a1a1a]',
-  'body-sm': 'text-body-sm text-[#1a1a1a]',
-  detail: 'text-detail text-[#1a1a1a]',
-  caption: 'text-caption text-[#1a1a1a]',
-  'label-md': 'text-label-md text-[#1a1a1a]',
-  'label-sm': 'text-label-sm text-[#1a1a1a]',
+  h1: 'text-h1 text-text-primary',
+  h2: 'text-h2 text-text-primary',
+  h3: 'text-h3 text-text-primary',
+  subtitle: 'text-subtitle text-text-primary',
+  body: 'text-body text-text-primary',
+  'body-sm': 'text-body-sm text-text-primary',
+  detail: 'text-detail text-text-primary',
+  caption: 'text-caption text-text-primary',
+  'label-md': 'text-label-md text-text-primary',
+  'label-sm': 'text-label-sm text-text-primary',
 };
 
 /**

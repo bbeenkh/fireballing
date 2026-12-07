@@ -1,6 +1,7 @@
 import React from 'react';
 import { Text } from 'react-native';
 import { withLayout } from '@/shared/ui/ScreenLayout';
+import { colorTokens } from '@somefit/core-ui';
 
 /**
  * # LoginScreen
@@ -9,7 +10,9 @@ import { withLayout } from '@/shared/ui/ScreenLayout';
  */
 function LoginScreenBase() {
   return (
-    <Text style={{ fontSize: 20, padding: 16, color: '#1a1a1a' }}>로그인</Text>
+    <Text style={{ fontSize: 20, padding: 16, color: colorTokens.textPrimary }}>
+      로그인
+    </Text>
   );
 }
 

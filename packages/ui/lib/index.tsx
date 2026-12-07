@@ -47,3 +47,6 @@ export {
 // Utils
 export { today, formatedDate } from './utils/date';
 export { truncateString } from './utils/format';
+
+// Design tokens
+export { colorTokens } from './tokens';

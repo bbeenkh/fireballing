@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, type PressableProps } from 'react-native';
-import { twMerge } from 'tailwind-merge';
+import { twMerge } from '../../utils/twMerge';
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'dark' | 'link';
 type ButtonSize = 'sm' | 'md' | 'lg';
@@ -15,10 +15,11 @@ interface IButtonProps extends PressableProps {
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: 'bg-[#8c39fb] rounded-md active:bg-[#742bd5]',
-  secondary: 'bg-white border border-[#8c39fb] rounded-md active:bg-[#f5edff]',
-  ghost: 'bg-[#40403f] border border-[#8c39fb] rounded-md active:opacity-80',
-  dark: 'bg-[#1b1b1b] rounded-md active:opacity-80',
+  primary: 'bg-primary rounded-md active:opacity-80',
+  secondary:
+    'bg-surface border border-primary rounded-md active:bg-primary-light',
+  ghost: 'bg-transparent border border-primary rounded-md active:opacity-80',
+  dark: 'bg-text-primary rounded-md active:opacity-80',
   link: 'active:opacity-70',
 };
 
@@ -41,7 +42,7 @@ const sizeStyles: Record<ButtonSize, string> = {
  * ---
  * @example
  * <Button variant="primary" size="lg" onPress={handleSubmit}>
- *   <Typography variant="label-md" className="text-white">확인</Typography>
+ *   <Typography variant="label-md" className="text-on-primary">확인</Typography>
  * </Button>
  */
 export function Button({
@@ -58,7 +59,7 @@ export function Button({
         'items-center justify-center',
         variantStyles[variant],
         sizeStyles[size],
-        disabled && 'bg-[#e3e3e3]',
+        disabled && 'bg-text-disabled',
         className,
       )}
       disabled={disabled}

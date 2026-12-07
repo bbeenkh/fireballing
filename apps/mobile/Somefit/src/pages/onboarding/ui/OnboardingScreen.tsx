@@ -6,6 +6,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { withLayout } from '@/shared/ui/ScreenLayout';
 import { useAuthStore } from '@/entities/auth';
 import type { AuthStackParamList } from '@/shared/types';
+import { colorTokens } from '@somefit/core-ui';
 
 /**
  * # OnboardingScreen
@@ -28,14 +29,20 @@ function OnboardingScreenBase() {
           fontSize: 20,
           fontWeight: 'bold',
           padding: 16,
-          color: '#1a1a1a',
+          color: colorTokens.textPrimary,
         }}
       >
         온보딩
       </Text>
 
       <View style={{ padding: 16, gap: 12 }}>
-        <Text style={{ fontSize: 14, color: '#9e928e', marginBottom: 4 }}>
+        <Text
+          style={{
+            fontSize: 14,
+            color: colorTokens.textTertiary,
+            marginBottom: 4,
+          }}
+        >
           인증 스택
         </Text>
         <NavButton
@@ -54,7 +61,7 @@ function OnboardingScreenBase() {
         <Text
           style={{
             fontSize: 14,
-            color: '#9e928e',
+            color: colorTokens.textTertiary,
             marginTop: 12,
             marginBottom: 4,
           }}
@@ -88,19 +95,24 @@ function NavButton({
       style={({ pressed }) => ({
         backgroundColor: primary
           ? pressed
-            ? '#cc3300'
-            : '#ff5a26'
+            ? colorTokens.textPrimary
+            : colorTokens.primary
           : pressed
-            ? '#f0f0f0'
-            : '#f8f8f8',
+            ? colorTokens.surfaceDim
+            : colorTokens.surfaceDim,
         paddingVertical: 12,
         paddingHorizontal: 16,
         borderRadius: 8,
         borderWidth: 1,
-        borderColor: primary ? '#ff5a26' : '#e5e5e5',
+        borderColor: primary ? colorTokens.primary : colorTokens.outline,
       })}
     >
-      <Text style={{ fontSize: 15, color: primary ? '#ffffff' : '#1a1a1a' }}>
+      <Text
+        style={{
+          fontSize: 15,
+          color: primary ? colorTokens.surface : colorTokens.textPrimary,
+        }}
+      >
         {label}
       </Text>
     </Pressable>

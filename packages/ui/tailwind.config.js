@@ -24,6 +24,15 @@ module.exports = {
         error: '#ff1744',
         'on-error': '#ffffff',
         info: '#2979ff',
+
+        /* Brand (외부 서비스 고정색) */
+        kakao: '#fee500',
+        apple: '#1b1b1b',
+
+        /* 유형 뱃지 */
+        'badge-galaxy': '#517be1',
+        'badge-solar': '#ff7d37',
+        'badge-luna': '#f3ca65',
       },
       fontFamily: {
         heading: ['Pretendard', 'ui-sans-serif', 'system-ui', 'sans-serif'],

@@ -5,6 +5,7 @@ import { HomeStack } from './stacks/HomeStack';
 import { PortfolioStack } from './stacks/PortfolioStack';
 import { SimulatorStack } from './stacks/SimulatorStack';
 import { MyPageStack } from './stacks/MyPageStack';
+import { colorTokens } from '@somefit/core-ui';
 
 const Tab = createBottomTabNavigator<AppTabParamList>();
 
@@ -30,11 +31,11 @@ export function withNavigator<P extends Record<string, unknown>>(
         screenOptions={{
           headerShown: false,
           tabBarStyle: {
-            backgroundColor: '#ffffff',
-            borderTopColor: '#e5e5e5',
+            backgroundColor: colorTokens.surface,
+            borderTopColor: colorTokens.outline,
           },
-          tabBarActiveTintColor: '#ff5a26',
-          tabBarInactiveTintColor: '#9e928e',
+          tabBarActiveTintColor: colorTokens.primary,
+          tabBarInactiveTintColor: colorTokens.textTertiary,
         }}
       >
         <Tab.Screen

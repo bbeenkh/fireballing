@@ -1,6 +1,7 @@
 import React from 'react';
 import { Text } from 'react-native';
 import { withLayout } from '@/shared/ui/ScreenLayout';
+import { colorTokens } from '@somefit/core-ui';
 
 /**
  * # SettingsScreen
@@ -9,7 +10,9 @@ import { withLayout } from '@/shared/ui/ScreenLayout';
  */
 function SettingsScreenBase() {
   return (
-    <Text style={{ fontSize: 20, padding: 16, color: '#1a1a1a' }}>설정</Text>
+    <Text style={{ fontSize: 20, padding: 16, color: colorTokens.textPrimary }}>
+      설정
+    </Text>
   );
 }
 

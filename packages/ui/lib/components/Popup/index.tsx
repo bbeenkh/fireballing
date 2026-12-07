@@ -6,7 +6,7 @@ import {
   Modal,
   type PressableProps,
 } from 'react-native';
-import { twMerge } from 'tailwind-merge';
+import { twMerge } from '../../utils/twMerge';
 
 interface IPopupProps {
   /** 팝업 표시 여부 */
@@ -78,23 +78,23 @@ export function Popup({
       onRequestClose={onClose}
     >
       <Pressable
-        className="flex-1 bg-black/40 items-center justify-center"
+        className="flex-1 bg-text-primary/40 items-center justify-center"
         onPress={onClose}
       >
         <Pressable
           className={twMerge(
-            'bg-white rounded-xl w-[300px] p-gutter',
+            'bg-surface rounded-xl w-[300px] p-gutter',
             className,
           )}
           onPress={e => e.stopPropagation()}
         >
           {title && (
-            <Text className="text-subtitle font-bold text-[#1a1a1a] text-center mb-md">
+            <Text className="text-subtitle font-bold text-text-primary text-center mb-md">
               {title}
             </Text>
           )}
           {message && (
-            <Text className="text-body-sm text-[#888888] text-center mb-gutter">
+            <Text className="text-body-sm text-text-tertiary text-center mb-gutter">
               {message}
             </Text>
           )}
@@ -104,22 +104,22 @@ export function Popup({
           <View className={isDual ? 'flex-row gap-sm' : ''}>
             {isDual && (
               <Pressable
-                className="flex-1 bg-[#f5f5f5] rounded-md h-[48px] items-center justify-center active:bg-[#e3e3e3]"
+                className="flex-1 bg-surface-dim rounded-md h-[48px] items-center justify-center active:bg-text-disabled"
                 onPress={onCancel ?? onClose}
               >
-                <Text className="text-body-sm font-bold text-[#1a1a1a]">
+                <Text className="text-body-sm font-bold text-text-primary">
                   {cancelLabel}
                 </Text>
               </Pressable>
             )}
             <Pressable
               className={twMerge(
-                'bg-[#8c39fb] rounded-md h-[48px] items-center justify-center active:bg-[#742bd5]',
+                'bg-primary rounded-md h-[48px] items-center justify-center active:opacity-80',
                 isDual ? 'flex-1' : 'w-full',
               )}
               onPress={onConfirm ?? onClose}
             >
-              <Text className="text-body-sm font-bold text-white">
+              <Text className="text-body-sm font-bold text-on-primary">
                 {confirmLabel}
               </Text>
             </Pressable>

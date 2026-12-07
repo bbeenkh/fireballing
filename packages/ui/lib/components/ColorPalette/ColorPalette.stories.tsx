@@ -1,49 +1,159 @@
 import { Meta, StoryObj } from '@storybook/react';
 import { View, Text } from 'react-native';
 
+/**
+ * # colors
+ * ---
+ * - 간단설명: 썸핏 디자인 토큰 컬러 목록 (Storybook 문서용)
+ * - 제약사항 및 특이사항:
+ *   - 피그마 `디자인시스템_컬러_폰트_v0.0.1`(node 81:1237)의 7색이 원본
+ *   - tailwind.config.js / theme.css / index.css 와 값이 동일해야 함
+ *   - error, info 는 피그마 팔레트에 없는 시맨틱 색상
+ */
 const colors = {
-  'Primary Hot Core': [
-    { name: 'primary', var: '--color-primary', hex: '#ff5a26' },
-    { name: 'primary-deep', var: '--color-primary-deep', hex: '#ff2e00' },
-    { name: 'primary-amber', var: '--color-primary-amber', hex: '#ff9f1c' },
-    { name: 'on-primary', var: '--color-on-primary', hex: '#0d0b0a' },
+  'Primary (Plum)': [
+    {
+      name: 'primary',
+      var: '--color-primary',
+      hex: '#8b5fa0',
+      figma: 'Color/Secondary/Plum',
+    },
+    {
+      name: 'primary-light',
+      var: '--color-primary-light',
+      hex: '#f6ebfa',
+      figma: 'Color/Secondary/Soft',
+    },
+    {
+      name: 'on-primary',
+      var: '--color-on-primary',
+      hex: '#ffffff',
+      figma: 'Color/Surface',
+    },
   ],
   Surface: [
-    { name: 'background', var: '--color-background', hex: '#0d0b0a' },
-    { name: 'surface', var: '--color-surface', hex: '#171311' },
-    { name: 'surface-dim', var: '--color-surface-dim', hex: '#0d0b0a' },
-    { name: 'on-surface', var: '--color-on-surface', hex: '#f4efef' },
+    {
+      name: 'background',
+      var: '--color-background',
+      hex: '#fff8fc',
+      figma: 'Color/Background',
+    },
+    {
+      name: 'surface',
+      var: '--color-surface',
+      hex: '#ffffff',
+      figma: 'Color/Surface',
+    },
+    {
+      name: 'surface-dim',
+      var: '--color-surface-dim',
+      hex: '#f6ebfa',
+      figma: 'Color/Secondary/Soft',
+    },
+    {
+      name: 'on-surface',
+      var: '--color-on-surface',
+      hex: '#5b2e8a',
+      figma: 'Color/Text/Main',
+    },
     {
       name: 'on-surface-variant',
       var: '--color-on-surface-variant',
-      hex: '#9e928e',
+      hex: '#c97a9e',
+      figma: 'Color/Text/Sub',
     },
   ],
   Border: [
-    { name: 'outline', var: '--color-outline', hex: '#261e1c' },
-    { name: 'outline-variant', var: '--color-outline-variant', hex: '#261e1c' },
+    {
+      name: 'outline',
+      var: '--color-outline',
+      hex: '#f5d8e1',
+      figma: 'Color/Border',
+    },
+    {
+      name: 'outline-variant',
+      var: '--color-outline-variant',
+      hex: '#c97a9e',
+      figma: 'Color/Text/Sub',
+    },
   ],
-  'Neutral Tones': [
-    { name: 'white-smoke', var: '--color-white-smoke', hex: '#f4efef' },
-    { name: 'cream-soft', var: '--color-cream-soft', hex: '#faf8f5' },
-    { name: 'cool-charcoal', var: '--color-cool-charcoal', hex: '#9e928e' },
+  Text: [
+    {
+      name: 'text-primary',
+      var: '--color-text-primary',
+      hex: '#5b2e8a',
+      figma: 'Color/Text/Main',
+    },
+    {
+      name: 'text-secondary',
+      var: '--color-text-secondary',
+      hex: '#8b5fa0',
+      figma: 'Color/Secondary/Plum',
+    },
+    {
+      name: 'text-tertiary',
+      var: '--color-text-tertiary',
+      hex: '#c97a9e',
+      figma: 'Color/Text/Sub',
+    },
+    {
+      name: 'text-muted',
+      var: '--color-text-muted',
+      hex: '#c97a9e',
+      figma: 'Color/Text/Sub',
+    },
+    {
+      name: 'text-placeholder',
+      var: '--color-text-placeholder',
+      hex: '#c97a9e',
+      figma: 'Color/Text/Sub',
+    },
+    {
+      name: 'text-disabled',
+      var: '--color-text-disabled',
+      hex: '#f5d8e1',
+      figma: 'Color/Border',
+    },
   ],
-  'Yield Semantics': [
-    { name: 'profit', var: '--color-profit', hex: '#00e676' },
-    { name: 'loss', var: '--color-loss', hex: '#ff1744' },
-    { name: 'info', var: '--color-info', hex: '#2979ff' },
+  Semantic: [
+    { name: 'error', var: '--color-error', hex: '#ff1744', figma: '—' },
+    {
+      name: 'on-error',
+      var: '--color-on-error',
+      hex: '#ffffff',
+      figma: 'Color/Surface',
+    },
+    { name: 'info', var: '--color-info', hex: '#2979ff', figma: '—' },
   ],
-  Error: [
-    { name: 'error', var: '--color-error', hex: '#ff1744' },
-    { name: 'on-error', var: '--color-on-error', hex: '#ffffff' },
-  ],
-  Legacy: [
-    { name: 'black', var: '--color-black', hex: '#0d0b0a' },
-    { name: 'white', var: '--color-white', hex: '#f4efef' },
-    { name: 'card', var: '--color-card', hex: '#171311' },
+  'Brand / Badge': [
+    { name: 'kakao', var: '--color-kakao', hex: '#fee500', figma: '—' },
+    { name: 'apple', var: '--color-apple', hex: '#1b1b1b', figma: '—' },
+    {
+      name: 'badge-galaxy',
+      var: '--color-badge-galaxy',
+      hex: '#517be1',
+      figma: '—',
+    },
+    {
+      name: 'badge-solar',
+      var: '--color-badge-solar',
+      hex: '#ff7d37',
+      figma: '—',
+    },
+    {
+      name: 'badge-luna',
+      var: '--color-badge-luna',
+      hex: '#f3ca65',
+      figma: '—',
+    },
   ],
 };
 
+/**
+ * 스와치 위에 올릴 글자색을 밝기로 판별한다
+ * ---
+ * @param hex `#rrggbb` 형식의 배경색
+ */
 function isLightColor(hex: string) {
   const r = parseInt(hex.slice(1, 3), 16);
   const g = parseInt(hex.slice(3, 5), 16);
@@ -51,26 +161,57 @@ function isLightColor(hex: string) {
   return r * 0.299 + g * 0.587 + b * 0.114 > 150;
 }
 
-function Swatch({ name, hex }: { name: string; hex: string; var: string }) {
-  const textColor = isLightColor(hex) ? '#0d0b0a' : '#f4efef';
+/**
+ * # Swatch
+ * ---
+ * - 간단설명: 토큰 1개를 색상 칩으로 보여주는 Storybook 전용 컴포넌트
+ * ---
+ * @param name 토큰 이름 (tailwind 클래스 접미사)
+ * @param hex 실제 색상값
+ * @param var CSS 변수명
+ * @param figma 대응하는 피그마 레이어명
+ * ---
+ * @example
+ * <Swatch name="primary" hex="#8b5fa0" var="--color-primary" figma="Color/Secondary/Plum" />
+ */
+function Swatch({
+  name,
+  hex,
+  var: cssVar,
+  figma,
+}: {
+  name: string;
+  hex: string;
+  var: string;
+  figma: string;
+}) {
+  const textColor = isLightColor(hex) ? '#5b2e8a' : '#ffffff';
   return (
     <View
       style={{
         backgroundColor: hex,
-        borderRadius: 8,
+        borderRadius: 12,
         padding: 16,
-        minWidth: 160,
+        minWidth: 180,
         borderWidth: 1,
-        borderColor: '#261e1c',
+        borderColor: '#f5d8e1',
       }}
     >
       <Text style={{ color: textColor, fontWeight: '600', fontSize: 14 }}>
         {name}
       </Text>
       <Text
-        style={{ color: textColor, fontSize: 12, opacity: 0.8, marginTop: 4 }}
+        style={{ color: textColor, fontSize: 12, opacity: 0.9, marginTop: 4 }}
       >
         {hex}
+      </Text>
+      <Text
+        style={{ color: textColor, fontSize: 11, opacity: 0.7, marginTop: 8 }}
+      >
+        {cssVar}
+      </Text>
+      <Text style={{ color: textColor, fontSize: 11, opacity: 0.7 }}>
+        {figma}
       </Text>
     </View>
   );
@@ -83,12 +224,15 @@ export default meta;
 
 type Story = StoryObj;
 
+/**
+ * 피그마 디자인시스템 v0.0.1 기준 전체 컬러 토큰
+ */
 export const AllColors: Story = {
   render: () => (
-    <View style={{ gap: 32 }}>
+    <View style={{ gap: 32, backgroundColor: '#fff8fc', padding: 20 }}>
       {Object.entries(colors).map(([group, swatches]) => (
         <View key={group} style={{ gap: 8 }}>
-          <Text style={{ fontSize: 18, fontWeight: '700', color: '#333' }}>
+          <Text style={{ fontSize: 18, fontWeight: '700', color: '#5b2e8a' }}>
             {group}
           </Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>

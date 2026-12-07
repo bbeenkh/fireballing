@@ -12,6 +12,7 @@ import {
 import { withLayout } from '@/shared/ui/ScreenLayout';
 import { useChatMutation } from '@/features/chat';
 import type { IChatMessage } from '@somefit/types';
+import { colorTokens } from '@somefit/core-ui';
 
 /**
  * # SimulatorScreenBase
@@ -83,7 +84,7 @@ function SimulatorScreenBase() {
           value={input}
           onChangeText={setInput}
           placeholder="메시지를 입력하세요"
-          placeholderTextColor="#9e928e"
+          placeholderTextColor={colorTokens.textTertiary}
           returnKeyType="send"
           onSubmitEditing={handleSend}
           editable={!isPending}
@@ -113,40 +114,40 @@ const styles = StyleSheet.create({
   },
   userBubble: {
     alignSelf: 'flex-end',
-    backgroundColor: '#ff5a26',
+    backgroundColor: colorTokens.primary,
     borderBottomRightRadius: 4,
   },
   modelBubble: {
     alignSelf: 'flex-start',
-    backgroundColor: '#f0f0f0',
+    backgroundColor: colorTokens.surfaceDim,
     borderBottomLeftRadius: 4,
   },
-  userText: { color: '#ffffff', fontSize: 15, lineHeight: 22 },
-  modelText: { color: '#1a1a1a', fontSize: 15, lineHeight: 22 },
+  userText: { color: colorTokens.surface, fontSize: 15, lineHeight: 22 },
+  modelText: { color: colorTokens.textPrimary, fontSize: 15, lineHeight: 22 },
   inputRow: {
     flexDirection: 'row',
     padding: 12,
     gap: 8,
     borderTopWidth: 1,
-    borderTopColor: '#e5e5e5',
-    backgroundColor: '#ffffff',
+    borderTopColor: colorTokens.outline,
+    backgroundColor: colorTokens.surface,
   },
   input: {
     flex: 1,
     height: 42,
     borderWidth: 1,
-    borderColor: '#d4d4d4',
+    borderColor: colorTokens.outline,
     borderRadius: 21,
     paddingHorizontal: 16,
     fontSize: 15,
-    color: '#1a1a1a',
+    color: colorTokens.textPrimary,
   },
   sendBtn: {
-    backgroundColor: '#ff5a26',
+    backgroundColor: colorTokens.primary,
     borderRadius: 21,
     paddingHorizontal: 18,
     justifyContent: 'center',
   },
   sendBtnDisabled: { opacity: 0.5 },
-  sendBtnText: { color: '#ffffff', fontSize: 15, fontWeight: '600' },
+  sendBtnText: { color: colorTokens.surface, fontSize: 15, fontWeight: '600' },
 });

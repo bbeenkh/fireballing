@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import BottomSheet from './index';
+import { colorTokens } from '../../tokens';
 
 /**
  * 웹 스토리북용 바텀시트 비주얼 데모
@@ -24,7 +25,7 @@ export const Default: Story = {
       <div
         style={{
           height: '100vh',
-          backgroundColor: '#faf8f5',
+          backgroundColor: colorTokens.background,
           position: 'relative',
         }}
       >
@@ -33,8 +34,8 @@ export const Default: Story = {
             type="button"
             onClick={() => setOpen(true)}
             style={{
-              backgroundColor: '#ff5a26',
-              color: '#0d0b0a',
+              backgroundColor: colorTokens.primary,
+              color: colorTokens.textPrimary,
               border: 'none',
               borderRadius: 12,
               padding: '16px 24px',
@@ -67,7 +68,7 @@ export const WithContent: Story = {
       <div
         style={{
           height: '100vh',
-          backgroundColor: '#faf8f5',
+          backgroundColor: colorTokens.background,
           position: 'relative',
         }}
       >
@@ -82,7 +83,7 @@ export const WithContent: Story = {
             <div
               style={{
                 backgroundColor: 'white',
-                border: '1px solid #e7ded6',
+                border: `1px solid ${colorTokens.outline}`,
                 borderRadius: 12,
                 padding: 16,
               }}
@@ -90,14 +91,14 @@ export const WithContent: Story = {
               <span
                 style={{
                   fontSize: 13,
-                  color: '#9e928e',
+                  color: colorTokens.textTertiary,
                   display: 'block',
                   marginBottom: 8,
                 }}
               >
                 그룹명 (필수, 20자)
               </span>
-              <span style={{ fontSize: 15, color: '#0d0b0a' }}>
+              <span style={{ fontSize: 15, color: colorTokens.textPrimary }}>
                 내 은퇴 연금 포트
               </span>
             </div>
@@ -120,14 +121,14 @@ export const WithContent: Story = {
                     cursor: 'pointer',
                     ...(i === 2
                       ? {
-                          backgroundColor: 'rgba(255,90,38,0.1)',
-                          border: '1px solid #ff5a26',
-                          color: '#ff5a26',
+                          backgroundColor: colorTokens.primaryLight,
+                          border: `1px solid ${colorTokens.primary}`,
+                          color: colorTokens.primary,
                         }
                       : {
                           backgroundColor: 'white',
-                          border: '1px solid #e7ded6',
-                          color: '#9e928e',
+                          border: `1px solid ${colorTokens.outline}`,
+                          color: colorTokens.textTertiary,
                         }),
                   }}
                 >
@@ -149,11 +150,11 @@ export const Closed: Story = {
       <div
         style={{
           height: '100vh',
-          backgroundColor: '#faf8f5',
+          backgroundColor: colorTokens.background,
           padding: 20,
         }}
       >
-        <span style={{ color: '#9e928e', fontSize: 14 }}>
+        <span style={{ color: colorTokens.textTertiary, fontSize: 14 }}>
           바텀시트가 닫혀있는 상태 (open=false)
         </span>
         <BottomSheet open={false} snapPoints={['30%']} title="설정">

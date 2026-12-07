@@ -22,7 +22,7 @@ interface IconProps extends Omit<SvgProps, 'width' | 'height'> {
  * @param color - 아이콘 색상 (기본 currentColor)
  * ---
  * @example
- * <IconSearch size={24} color="#FF5A26" />
+ * <IconSearch size={24} color={colorTokens.primary} />
  */
 export function IconSearch({
   size = 24,
@@ -50,7 +50,7 @@ export function IconSearch({
  * @param color - 아이콘 색상 (기본 currentColor)
  * ---
  * @example
- * <IconHome size={24} color="#FF5A26" />
+ * <IconHome size={24} color={colorTokens.primary} />
  */
 export function IconHome({
   size = 24,
@@ -73,7 +73,7 @@ export function IconHome({
  * @param color - 아이콘 색상 (기본 currentColor)
  * ---
  * @example
- * <IconChevronDown size={24} color="#9E928E" />
+ * <IconChevronDown size={24} color={colorTokens.textTertiary} />
  */
 export function IconChevronDown({
   size = 24,
@@ -101,7 +101,7 @@ export function IconChevronDown({
  * @param color - 아이콘 색상 (기본 currentColor)
  * ---
  * @example
- * <IconChevronRight size={24} color="#9E928E" />
+ * <IconChevronRight size={24} color={colorTokens.textTertiary} />
  */
 export function IconChevronRight({
   size = 24,
@@ -129,7 +129,7 @@ export function IconChevronRight({
  * @param color - 아이콘 색상 (기본 currentColor)
  * ---
  * @example
- * <IconChevronLeft size={24} color="#F4EFEF" />
+ * <IconChevronLeft size={24} color={colorTokens.surface} />
  */
 export function IconChevronLeft({
   size = 24,
@@ -157,7 +157,7 @@ export function IconChevronLeft({
  * @param color - 아이콘 색상 (기본 currentColor)
  * ---
  * @example
- * <IconBell size={24} color="#FF5A26" />
+ * <IconBell size={24} color={colorTokens.primary} />
  */
 export function IconBell({
   size = 24,
@@ -183,7 +183,7 @@ export function IconBell({
  * @param color - 아이콘 색상 (기본 currentColor)
  * ---
  * @example
- * <IconBellAlt size={24} color="#9E928E" />
+ * <IconBellAlt size={24} color={colorTokens.textTertiary} />
  */
 export function IconBellAlt({
   size = 24,
@@ -211,7 +211,7 @@ export function IconBellAlt({
  * @param color - 아이콘 색상 (기본 currentColor)
  * ---
  * @example
- * <IconPlus size={24} color="#0D0B0A" />
+ * <IconPlus size={24} color={colorTokens.textPrimary} />
  */
 export function IconPlus({
   size = 24,
@@ -239,7 +239,7 @@ export function IconPlus({
  * @param color - 아이콘 색상 (기본 currentColor)
  * ---
  * @example
- * <IconInfo size={24} color="#FF5A26" />
+ * <IconInfo size={24} color={colorTokens.primary} />
  */
 export function IconInfo({
   size = 24,
@@ -267,7 +267,7 @@ export function IconInfo({
  * @param color - 아이콘 색상 (기본 currentColor)
  * ---
  * @example
- * <IconClose size={24} color="#9E928E" />
+ * <IconClose size={24} color={colorTokens.textTertiary} />
  */
 export function IconClose({
   size = 24,
@@ -295,7 +295,7 @@ export function IconClose({
  * @param color - 아이콘 색상 (기본 currentColor)
  * ---
  * @example
- * <IconSimulator size={24} color="#9E928E" />
+ * <IconSimulator size={24} color={colorTokens.textTertiary} />
  */
 export function IconSimulator({
   size = 24,
@@ -321,7 +321,7 @@ export function IconSimulator({
  * @param color - 아이콘 색상 (기본 currentColor)
  * ---
  * @example
- * <IconMore size={24} color="#9E928E" />
+ * <IconMore size={24} color={colorTokens.textTertiary} />
  */
 export function IconMore({
   size = 24,
@@ -347,7 +347,7 @@ export function IconMore({
  * @param color - 아이콘 색상 (기본 currentColor)
  * ---
  * @example
- * <IconStar size={24} color="#9E928E" />
+ * <IconStar size={24} color={colorTokens.textTertiary} />
  */
 export function IconStar({
   size = 24,
@@ -375,7 +375,7 @@ export function IconStar({
  * @param color - 아이콘 색상 (기본 currentColor)
  * ---
  * @example
- * <IconEdit size={24} color="#F4EFEF" />
+ * <IconEdit size={24} color={colorTokens.surface} />
  */
 export function IconEdit({
   size = 24,
@@ -403,7 +403,7 @@ export function IconEdit({
  * @param color - 아이콘 색상 (기본 currentColor)
  * ---
  * @example
- * <IconPortfolio size={24} color="#9E928E" />
+ * <IconPortfolio size={24} color={colorTokens.textTertiary} />
  */
 export function IconPortfolio({
   size = 24,
@@ -429,7 +429,7 @@ export function IconPortfolio({
  * @param color - 아이콘 색상 (기본 currentColor)
  * ---
  * @example
- * <IconFlame size={25} color="#FF5A26" />
+ * <IconFlame size={25} color={colorTokens.primary} />
  */
 export function IconFlame({
   size = 24,

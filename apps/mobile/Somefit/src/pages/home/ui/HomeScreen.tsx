@@ -4,6 +4,7 @@ import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { withLayout } from '@/shared/ui/ScreenLayout';
 import { useAuthStore } from '@/entities/auth';
 import type { AppTabParamList } from '@/shared/types';
+import { colorTokens } from '@somefit/core-ui';
 /**
  * # HomeScreen
  * ---
@@ -20,7 +21,7 @@ function HomeScreenBase() {
           fontSize: 20,
           fontWeight: 'bold',
           padding: 16,
-          color: '#1a1a1a',
+          color: colorTokens.textPrimary,
         }}
       >
         홈
@@ -36,21 +37,37 @@ function HomeScreenBase() {
         style={({ pressed }) => ({
           margin: 16,
           padding: 20,
-          backgroundColor: pressed ? '#e84d1c' : '#ff5a26',
+          backgroundColor: pressed
+            ? colorTokens.textPrimary
+            : colorTokens.primary,
           borderRadius: 16,
           gap: 6,
         })}
       >
-        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#ffffff' }}>
+        <Text
+          style={{
+            fontSize: 18,
+            fontWeight: 'bold',
+            color: colorTokens.surface,
+          }}
+        >
           AI 챗봇
         </Text>
-        <Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.85)' }}>
+        <Text
+          style={{ fontSize: 14, color: colorTokens.surface, opacity: 0.85 }}
+        >
           Gemini 기반 챗봇과 대화해보세요
         </Text>
       </Pressable>
 
       <View style={{ padding: 16, gap: 12 }}>
-        <Text style={{ fontSize: 14, color: '#9e928e', marginBottom: 4 }}>
+        <Text
+          style={{
+            fontSize: 14,
+            color: colorTokens.textTertiary,
+            marginBottom: 4,
+          }}
+        >
           탭 네비게이션
         </Text>
         <NavButton
@@ -84,7 +101,7 @@ function HomeScreenBase() {
         <Text
           style={{
             fontSize: 14,
-            color: '#9e928e',
+            color: colorTokens.textTertiary,
             marginTop: 12,
             marginBottom: 4,
           }}
@@ -113,7 +130,7 @@ function HomeScreenBase() {
         <Text
           style={{
             fontSize: 14,
-            color: '#9e928e',
+            color: colorTokens.textTertiary,
             marginTop: 12,
             marginBottom: 4,
           }}
@@ -143,19 +160,24 @@ function NavButton({
       style={({ pressed }) => ({
         backgroundColor: danger
           ? pressed
-            ? '#cc3300'
-            : '#ff5a26'
+            ? colorTokens.textPrimary
+            : colorTokens.primary
           : pressed
-            ? '#f0f0f0'
-            : '#f8f8f8',
+            ? colorTokens.surfaceDim
+            : colorTokens.surfaceDim,
         paddingVertical: 12,
         paddingHorizontal: 16,
         borderRadius: 8,
         borderWidth: 1,
-        borderColor: danger ? '#ff5a26' : '#e5e5e5',
+        borderColor: danger ? colorTokens.primary : colorTokens.outline,
       })}
     >
-      <Text style={{ fontSize: 15, color: danger ? '#ffffff' : '#1a1a1a' }}>
+      <Text
+        style={{
+          fontSize: 15,
+          color: danger ? colorTokens.surface : colorTokens.textPrimary,
+        }}
+      >
         {label}
       </Text>
     </Pressable>

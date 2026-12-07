@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { colorTokens } from '@somefit/core-ui';
 
 /**
  * # withLayout
@@ -8,7 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
  * - 간단설명: SafeArea insets를 패딩으로 적용하는 화면 공통 레이아웃 HOC
  * - 제약사항 및 특이사항:
  *   - SafeAreaView 대신 useSafeAreaInsets 훅 사용 (Android 이슈 회피)
- *   - 기본 배경색 #ffffff
+ *   - 기본 배경색: colorTokens.surface
  * ---
  * @param Component 래핑할 화면 컴포넌트
  * ---
@@ -28,7 +29,7 @@ export function withLayout<P extends Record<string, unknown>>(
           {
             flex: 1,
             paddingBottom: insets.bottom,
-            backgroundColor: '#ffffff',
+            backgroundColor: colorTokens.surface,
           },
           style,
         ]}

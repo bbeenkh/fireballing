@@ -33,7 +33,7 @@ export const AllVariants: Story = {
       <Typography variant="h3">H3 — 보유 종목</Typography>
       <Typography variant="body">Body — 본문 텍스트입니다</Typography>
       <Typography variant="caption">Caption — 부가 설명</Typography>
-      <Typography variant="mono">Mono — 158,420,000원</Typography>
+      <Typography variant="h3">H3 — 158,420,000원</Typography>
       <Typography variant="label-md">Label MD — 라벨</Typography>
       <Typography variant="label-sm">Label SM — 작은 라벨</Typography>
     </View>

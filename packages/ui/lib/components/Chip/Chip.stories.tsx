@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import Chip from '.';
+import { colorTokens } from '../../tokens';
 
 const meta: Meta<typeof Chip> = {
   title: 'Components/Chip',
@@ -65,7 +66,9 @@ export const AllVariants: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-        <span style={{ color: '#9e928e', width: 100, fontSize: 12 }}>
+        <span
+          style={{ color: colorTokens.textTertiary, width: 100, fontSize: 12 }}
+        >
           Selection
         </span>
         <Chip variant="selection">미선택</Chip>
@@ -74,7 +77,9 @@ export const AllVariants: Story = {
         </Chip>
       </div>
       <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-        <span style={{ color: '#9e928e', width: 100, fontSize: 12 }}>
+        <span
+          style={{ color: colorTokens.textTertiary, width: 100, fontSize: 12 }}
+        >
           Filter
         </span>
         <Chip variant="filter">미선택</Chip>
@@ -83,25 +88,33 @@ export const AllVariants: Story = {
         </Chip>
       </div>
       <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-        <span style={{ color: '#9e928e', width: 100, fontSize: 12 }}>
+        <span
+          style={{ color: colorTokens.textTertiary, width: 100, fontSize: 12 }}
+        >
           Compliance
         </span>
         <Chip variant="compliance">KYC 인증</Chip>
       </div>
       <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-        <span style={{ color: '#9e928e', width: 100, fontSize: 12 }}>
+        <span
+          style={{ color: colorTokens.textTertiary, width: 100, fontSize: 12 }}
+        >
           Subtle
         </span>
         <Chip variant="subtle">추가 정보</Chip>
       </div>
       <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-        <span style={{ color: '#9e928e', width: 100, fontSize: 12 }}>
+        <span
+          style={{ color: colorTokens.textTertiary, width: 100, fontSize: 12 }}
+        >
           Value
         </span>
         <Chip variant="value">₩12,345</Chip>
       </div>
       <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-        <span style={{ color: '#9e928e', width: 100, fontSize: 12 }}>
+        <span
+          style={{ color: colorTokens.textTertiary, width: 100, fontSize: 12 }}
+        >
           Account
         </span>
         <Chip variant="account">Pro 계정</Chip>

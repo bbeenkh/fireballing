@@ -3,6 +3,7 @@
  * 네이티브 전용 바텀시트를 웹에서 시각적으로 모사하는 경량 래퍼
  */
 import React, { forwardRef } from 'react';
+import { colorTokens } from '../lib/tokens';
 
 const BottomSheet = forwardRef<HTMLDivElement, any>(
   (
@@ -27,7 +28,7 @@ const BottomSheet = forwardRef<HTMLDivElement, any>(
             style={{
               position: 'fixed',
               inset: 0,
-              backgroundColor: 'rgba(0,0,0,0.4)',
+              backgroundColor: 'rgba(91,46,138,0.4)',
               zIndex: 49,
             }}
           />
@@ -39,7 +40,7 @@ const BottomSheet = forwardRef<HTMLDivElement, any>(
             bottom: 0,
             left: 0,
             right: 0,
-            backgroundColor: '#ffffff',
+            backgroundColor: colorTokens.surface,
             borderTopLeftRadius: 20,
             borderTopRightRadius: 20,
             boxShadow: '0 -4px 16px rgba(0,0,0,0.08)',
@@ -60,7 +61,7 @@ const BottomSheet = forwardRef<HTMLDivElement, any>(
                 width: 40,
                 height: 4,
                 borderRadius: 2,
-                backgroundColor: '#e7ded6',
+                backgroundColor: colorTokens.outline,
                 ...handleIndicatorStyle,
               }}
             />
@@ -82,7 +83,7 @@ const BottomSheetBackdrop = ({ opacity = 0.4 }: any) => (
     style={{
       position: 'fixed',
       inset: 0,
-      backgroundColor: `rgba(0,0,0,${opacity})`,
+      backgroundColor: `rgba(91,46,138,${opacity})`,
     }}
   />
 );

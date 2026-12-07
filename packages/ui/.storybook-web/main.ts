@@ -7,6 +7,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const config: StorybookConfig = {
   stories: [
+    '../lib/components/ColorPalette/**/*.stories.?(ts|tsx)',
     '../lib/components/Button/**/*.stories.?(ts|tsx)',
     '../lib/components/Typography/**/*.stories.?(ts|tsx)',
     '../lib/components/Tag/**/*.stories.?(ts|tsx)',

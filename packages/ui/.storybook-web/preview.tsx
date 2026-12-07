@@ -1,6 +1,7 @@
 import type { Preview } from '@storybook/react';
 import '../lib/index.css';
 import './storybook-rn-compat.css';
+import { colorTokens } from '../lib/tokens';
 
 const preview: Preview = {
   parameters: {
@@ -11,10 +12,10 @@ const preview: Preview = {
       },
     },
     backgrounds: {
-      default: 'dark',
+      default: 'surface',
       values: [
-        { name: 'dark', value: '#0d0b0a' },
-        { name: 'light', value: '#ffffff' },
+        { name: 'surface', value: colorTokens.surface },
+        { name: 'background', value: colorTokens.background },
       ],
     },
   },

@@ -6,7 +6,7 @@ import {
   type PressableProps,
   type ViewProps,
 } from 'react-native';
-import { twMerge } from 'tailwind-merge';
+import { twMerge } from '../../utils/twMerge';
 
 interface IUnderlineTabItemProps extends PressableProps {
   /** 탭 라벨 */
@@ -65,7 +65,7 @@ function UnderlineTabItem({
     <Pressable
       className={twMerge(
         'flex-1 items-center py-3',
-        active && 'border-b-2 border-[#8c39fb]',
+        active && 'border-b-2 border-primary',
         className,
       )}
       {...props}
@@ -74,8 +74,8 @@ function UnderlineTabItem({
         className={twMerge(
           'text-body-sm',
           active
-            ? 'text-[#8c39fb] font-semibold'
-            : 'text-[#888888] font-medium',
+            ? 'text-primary font-semibold'
+            : 'text-text-tertiary font-medium',
         )}
       >
         {label}

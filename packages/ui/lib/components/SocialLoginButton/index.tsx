@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, View, Text, type PressableProps } from 'react-native';
-import { twMerge } from 'tailwind-merge';
+import { twMerge } from '../../utils/twMerge';
 
 /**
  * 소셜 로그인 제공자
@@ -19,15 +19,15 @@ interface ISocialLoginButtonProps extends PressableProps {
 }
 
 const providerStyles: Record<SocialProvider, string> = {
-  kakao: 'bg-[#fee500]',
-  google: 'bg-white border border-[#e3e3e3]',
-  apple: 'bg-[#1b1b1b]',
+  kakao: 'bg-kakao',
+  google: 'bg-surface border border-outline',
+  apple: 'bg-apple',
 };
 
 const providerTextStyles: Record<SocialProvider, string> = {
-  kakao: 'text-[#1a1a1a]',
-  google: 'text-[#1a1a1a]',
-  apple: 'text-white',
+  kakao: 'text-text-primary',
+  google: 'text-text-primary',
+  apple: 'text-on-primary',
 };
 
 const providerLabels: Record<SocialProvider, string> = {

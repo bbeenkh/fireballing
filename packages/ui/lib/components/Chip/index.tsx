@@ -6,7 +6,7 @@ import {
   type PressableProps,
   type ViewProps,
 } from 'react-native';
-import { twMerge } from 'tailwind-merge';
+import { twMerge } from '../../utils/twMerge';
 
 /**
  * 칩 컴포넌트의 변형 타입
@@ -39,24 +39,24 @@ const variantContainerStyles: Record<
   { base: string; selected?: string }
 > = {
   selection: {
-    base: 'bg-white border border-[#e7ded6] rounded-pill px-md py-3',
-    selected: 'bg-[rgba(255,90,38,0.1)] border-[#ff5a26]',
+    base: 'bg-surface border border-outline rounded-pill px-md py-3',
+    selected: 'bg-primary-light border-primary',
   },
   filter: {
-    base: 'bg-white border border-[#e7ded6] rounded-xl px-3.5 py-sm',
-    selected: 'bg-[rgba(255,90,38,0.1)] border-[#ff5a26]',
+    base: 'bg-surface border border-outline rounded-xl px-3.5 py-sm',
+    selected: 'bg-primary-light border-primary',
   },
   compliance: {
-    base: 'bg-white border border-[#e7ded6] rounded-full px-3 py-1.5',
+    base: 'bg-surface border border-outline rounded-full px-3 py-1.5',
   },
   subtle: {
-    base: 'bg-[rgba(255,90,38,0.1)] rounded px-2.5 py-1.5',
+    base: 'bg-primary-light rounded px-2.5 py-1.5',
   },
   value: {
     base: '',
   },
   account: {
-    base: 'bg-[rgba(255,90,38,0.1)] rounded-sm px-sm py-xs',
+    base: 'bg-primary-light rounded-sm px-sm py-xs',
   },
 };
 
@@ -66,25 +66,25 @@ const variantTextStyles: Record<
 > = {
   selection: {
     base: 'text-label-md font-semibold',
-    selected: 'text-[#ff5a26]',
-    unselected: 'text-[#9e928e]',
+    selected: 'text-primary',
+    unselected: 'text-text-tertiary',
   },
   filter: {
     base: 'text-detail font-semibold',
-    selected: 'text-[#ff5a26]',
-    unselected: 'text-[#9e928e]',
+    selected: 'text-primary',
+    unselected: 'text-text-tertiary',
   },
   compliance: {
-    base: 'text-[#9e928e] text-label-sm',
+    base: 'text-text-tertiary text-label-sm',
   },
   subtle: {
-    base: 'text-[#ff5a26] text-caption',
+    base: 'text-primary text-caption',
   },
   value: {
-    base: 'text-[#ff5a26] text-label-md font-semibold',
+    base: 'text-primary text-label-md font-semibold',
   },
   account: {
-    base: 'text-[#ff5a26] text-caption font-bold',
+    base: 'text-primary text-caption font-bold',
   },
 };
 

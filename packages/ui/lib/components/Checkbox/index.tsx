@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, View, type PressableProps } from 'react-native';
-import { twMerge } from 'tailwind-merge';
+import { twMerge } from '../../utils/twMerge';
 
 interface ICheckboxProps extends PressableProps {
   /** 체크 상태 */
@@ -30,13 +30,13 @@ export function Checkbox({
     <Pressable
       className={twMerge(
         'w-[24px] h-[24px] rounded-sm items-center justify-center',
-        checked ? 'bg-[#8c39fb]' : 'border-2 border-[#bfbfbf] bg-white',
+        checked ? 'bg-primary' : 'border-2 border-outline bg-surface',
         className,
       )}
       {...props}
     >
       {checked && (
-        <View className="w-[12px] h-[8px] border-b-2 border-l-2 border-white -rotate-45 mb-[2px]" />
+        <View className="w-[12px] h-[8px] border-b-2 border-l-2 border-on-primary -rotate-45 mb-[2px]" />
       )}
     </Pressable>
   );

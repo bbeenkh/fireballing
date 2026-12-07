@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, Pressable, type ViewProps } from 'react-native';
-import { twMerge } from 'tailwind-merge';
+import { twMerge } from '../../utils/twMerge';
 
 interface IAccordionProps extends ViewProps {
   /** 카테고리 태그 텍스트 */
@@ -42,28 +42,31 @@ export function Accordion({
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
   return (
-    <View className={twMerge('bg-white px-gutter py-7', className)} {...props}>
+    <View
+      className={twMerge('bg-surface px-gutter py-7', className)}
+      {...props}
+    >
       <Pressable className="gap-sm" onPress={() => setIsOpen(!isOpen)}>
         {tag && (
-          <View className="border border-[#8c39fb] rounded-full px-3 py-2 self-start">
-            <Text className="text-[#8c39fb] text-caption">{tag}</Text>
+          <View className="border border-primary rounded-full px-3 py-2 self-start">
+            <Text className="text-primary text-caption">{tag}</Text>
           </View>
         )}
         <View className="flex-row items-center justify-between">
           <Text
-            className="text-detail font-semibold text-[#1a1a1a] flex-1"
+            className="text-detail font-semibold text-text-primary flex-1"
             numberOfLines={1}
           >
             {title}
           </Text>
-          <Text className="text-[#8c39fb] text-body ml-sm">
+          <Text className="text-primary text-body ml-sm">
             {isOpen ? '∧' : '∨'}
           </Text>
         </View>
       </Pressable>
       {isOpen && (
         <View className="mt-md">
-          <Text className="text-body-sm text-[#888888] leading-relaxed">
+          <Text className="text-body-sm text-text-tertiary leading-relaxed">
             {content}
           </Text>
         </View>

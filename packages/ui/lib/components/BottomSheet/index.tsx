@@ -5,7 +5,8 @@ import GorhomBottomSheet, {
   BottomSheetView,
   type BottomSheetBackdropProps,
 } from '@gorhom/bottom-sheet';
-import { twMerge } from 'tailwind-merge';
+import { twMerge } from '../../utils/twMerge';
+import { colorTokens } from '../../tokens';
 
 interface IBottomSheetProps {
   /** 스냅 포인트 배열 (예: ['25%', '50%', '90%']) */
@@ -41,7 +42,7 @@ interface IBottomSheetActionProps extends PressableProps {
  *   - open prop으로 열림/닫힘 제어, onClose로 닫힘 이벤트 수신
  *   - title로 상단 제목 표시
  *   - BottomSheet.Action으로 하단 CTA 버튼 배치
- *   - 피그마 디자인: bg-white, 상단 라운드 20px, 패딩 24px, 간격 20px
+ *   - 피그마 디자인: bg-surface, 상단 라운드 20px, 패딩 24px, 간격 20px
  * ---
  * @param snapPoints 스냅 포인트 배열
  * @param open 열림 상태
@@ -88,9 +89,9 @@ function BottomSheet({
       onClose={onClose}
       enablePanDownToClose
       backdropComponent={backdrop ? renderBackdrop : undefined}
-      handleIndicatorStyle={{ backgroundColor: '#e3e3e3', width: 40 }}
+      handleIndicatorStyle={{ backgroundColor: colorTokens.outline, width: 40 }}
       backgroundStyle={{
-        backgroundColor: '#ffffff',
+        backgroundColor: colorTokens.surface,
         borderTopLeftRadius: 20,
         borderTopRightRadius: 20,
       }}
@@ -101,7 +102,7 @@ function BottomSheet({
           className={twMerge('flex flex-col gap-gutter p-lg', className)}
         >
           {title && (
-            <Text className="text-subtitle font-bold text-[#1a1a1a]">
+            <Text className="text-subtitle font-bold text-text-primary">
               {title}
             </Text>
           )}
@@ -117,7 +118,7 @@ function BottomSheet({
  * ---
  * - 간단설명: 바텀시트 하단 CTA 액션 버튼
  * - 제약사항 및 특이사항:
- *   - 피그마: bg-[#8c39fb], rounded-[12px], p-[16px], 텍스트 중앙정렬
+ *   - 피그마: bg-primary, rounded-[12px], p-[16px], 텍스트 중앙정렬
  * ---
  * @param label 버튼 라벨 텍스트
  * ---
@@ -128,12 +129,12 @@ function Action({ label, className, ...props }: IBottomSheetActionProps) {
   return (
     <Pressable
       className={twMerge(
-        'bg-[#8c39fb] rounded-md p-md items-center justify-center w-full active:bg-[#742bd5]',
+        'bg-primary rounded-md p-md items-center justify-center w-full active:opacity-80',
         className,
       )}
       {...props}
     >
-      <Text className="text-body font-bold text-white">{label}</Text>
+      <Text className="text-body font-bold text-on-primary">{label}</Text>
     </Pressable>
   );
 }

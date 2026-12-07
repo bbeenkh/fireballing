@@ -34,8 +34,14 @@
     --color-on-error: #ffffff;
     --color-info: #2979ff;
 
-    /* 레거시 호환 */
-    --color-black: #1a1a1a;
-    --color-white: #ffffff;
+    /* ===== Brand (외부 서비스 고정색) ===== */
+    --color-kakao: #fee500;
+    --color-apple: #1b1b1b;
+
+    /* ===== 유형 뱃지 ===== */
+    --color-badge-galaxy: #517be1;
+    --color-badge-solar: #ff7d37;
+    --color-badge-luna: #f3ca65;
+
   }
 }

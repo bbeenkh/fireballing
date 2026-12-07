@@ -18,7 +18,7 @@ const cx = (...classes: (string | undefined)[]) =>
  * ---
  * - 간단설명: 앱 하단 네비게이션 푸터 컴포넌트. `<footer>` 태그로 렌더링된다.
  * - 제약사항 및 특이사항:
- *   - 기본 스타일: `bg-white`, 상단 보더(`border-t border-[#f0f0f0]`), 상단 라운드(`rounded-tl-[16px] rounded-tr-[16px]`)
+ *   - 기본 스타일: `bg-surface`, 상단 보더(`border-t border-outline`), 상단 라운드(`rounded-tl-[16px] rounded-tr-[16px]`)
  *   - 자식 요소를 가로로 균등 배치한다
  * ---
  * @param children - 렌더링할 자식 요소
@@ -37,7 +37,7 @@ function Footer({ children, styleClass, testID }: FooterProps) {
     <footer
       data-testid={testID}
       className={cx(
-        'bg-white border-t border-[#e7ded6] flex items-center gap-3 px-gutter py-3',
+        'bg-surface border-t border-outline flex items-center gap-3 px-gutter py-3',
         styleClass?.root,
       )}
     >

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, type ViewProps } from 'react-native';
-import { twMerge } from 'tailwind-merge';
+import { twMerge } from '../../utils/twMerge';
 
 /**
  * 팁 컴포넌트 변형 타입
@@ -24,9 +24,9 @@ interface ITipProps extends ViewProps {
 }
 
 const containerStyles: Record<TipVariant, string> = {
-  guidance: 'bg-white border border-[#e7ded6] rounded-md p-md',
-  info: 'bg-white border-l-[3px] border-[#ff5a26] rounded p-3',
-  insight: 'bg-white border border-[#ff5a26] border-l-4 rounded-md px-7 py-lg',
+  guidance: 'bg-surface border border-outline rounded-md p-md',
+  info: 'bg-surface border-l-[3px] border-primary rounded p-3',
+  insight: 'bg-surface border border-primary border-l-4 rounded-md px-7 py-lg',
 };
 
 /**
@@ -86,15 +86,15 @@ function Tip({
 }
 
 function titleStyle(variant: TipVariant): string {
-  if (variant === 'guidance') return 'text-[#ff5a26] text-label-sm font-bold';
-  return 'text-[#0d0b0a] text-label-md font-medium';
+  if (variant === 'guidance') return 'text-primary text-label-sm font-bold';
+  return 'text-text-primary text-label-md font-medium';
 }
 
 function descriptionStyle(variant: TipVariant): string {
-  if (variant === 'info') return 'text-[#9e928e] text-label-sm leading-4';
+  if (variant === 'info') return 'text-text-tertiary text-label-sm leading-4';
   if (variant === 'insight')
-    return 'text-[#9e928e] text-label-md font-medium leading-5';
-  return 'text-[#9e928e] text-caption leading-4';
+    return 'text-text-tertiary text-label-md font-medium leading-5';
+  return 'text-text-tertiary text-caption leading-4';
 }
 
 export default Tip;

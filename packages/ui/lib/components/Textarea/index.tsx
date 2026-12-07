@@ -1,6 +1,7 @@
 import React from 'react';
 import { TextInput, View, Text, type TextInputProps } from 'react-native';
-import { twMerge } from 'tailwind-merge';
+import { twMerge } from '../../utils/twMerge';
+import { colorTokens } from '../../tokens';
 
 /**
  * Textarea 컴포넌트 Props
@@ -56,7 +57,7 @@ export function Textarea({
           'text-text-primary text-body-sm flex-1',
           inputClassName,
         )}
-        placeholderTextColor="#888888"
+        placeholderTextColor={colorTokens.textPlaceholder}
         multiline
         textAlignVertical="top"
         maxLength={maxCharLength}

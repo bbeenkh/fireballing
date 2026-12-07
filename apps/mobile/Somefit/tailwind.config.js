@@ -3,14 +3,14 @@ module.exports = {
   content: [
     './App.tsx',
     './src/**/*.{js,jsx,ts,tsx}',
-    '../../packages/mobile-ui/**/*.{ts,tsx}',
+    '../../packages/ui/lib/**/*.{ts,tsx}',
   ],
   presets: [require('nativewind/preset')],
   theme: {
     extend: {
       colors: {
         /* Primary (Plum) */
-        primary: '#8b5fa0',
+        primary: '#',
         'primary-light': '#f6ebfa',
         'on-primary': '#ffffff',
 
@@ -37,6 +37,15 @@ module.exports = {
         error: '#ff1744',
         'on-error': '#ffffff',
         info: '#2979ff',
+
+        /* Brand (외부 서비스 고정색) */
+        kakao: '#fee500',
+        apple: '#1b1b1b',
+
+        /* 유형 뱃지 */
+        'badge-galaxy': '#517be1',
+        'badge-solar': '#ff7d37',
+        'badge-luna': '#f3ca65',
       },
       fontSize: {
         h1: ['48px', { lineHeight: '110%', fontWeight: '800', letterSpacing: '-0.02em' }],

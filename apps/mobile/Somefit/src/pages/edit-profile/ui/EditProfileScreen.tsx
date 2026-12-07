@@ -1,6 +1,7 @@
 import React from 'react';
 import { Text } from 'react-native';
 import { withLayout } from '@/shared/ui/ScreenLayout';
+import { colorTokens } from '@somefit/core-ui';
 
 /**
  * # EditProfileScreen
@@ -9,7 +10,7 @@ import { withLayout } from '@/shared/ui/ScreenLayout';
  */
 function EditProfileScreenBase() {
   return (
-    <Text style={{ fontSize: 20, padding: 16, color: '#1a1a1a' }}>
+    <Text style={{ fontSize: 20, padding: 16, color: colorTokens.textPrimary }}>
       프로필 수정
     </Text>
   );

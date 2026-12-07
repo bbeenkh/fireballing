@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, type ViewProps } from 'react-native';
-import { twMerge } from 'tailwind-merge';
+import { twMerge } from '../../utils/twMerge';
 
 interface IProgressIndicatorProps extends ViewProps {
   /** 진행률 (0~100) */
@@ -30,11 +30,14 @@ export function ProgressIndicator({
 
   return (
     <View
-      className={twMerge('h-[4px] bg-[#e3e3e3] rounded-full w-full', className)}
+      className={twMerge(
+        'h-[4px] bg-text-disabled rounded-full w-full',
+        className,
+      )}
       {...props}
     >
       <View
-        className="h-full bg-[#8c39fb] rounded-full"
+        className="h-full bg-primary rounded-full"
         style={{ width: `${clampedProgress}%` }}
       />
     </View>

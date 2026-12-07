@@ -11,15 +11,15 @@ interface ITagProps extends ViewProps {
 }
 
 const containerStyles: Record<TagVariant, string> = {
-  filled: 'bg-[#f5edff] rounded-full px-3 py-2',
-  outlined: 'border border-[#8c39fb] rounded-full px-3 py-2',
-  light: 'bg-[#f5edff] rounded-full px-3 py-2',
+  filled: 'bg-primary-light rounded-full px-3 py-2',
+  outlined: 'border border-primary rounded-full px-3 py-2',
+  light: 'bg-primary-light rounded-full px-3 py-2',
 };
 
 const textStyles: Record<TagVariant, string> = {
-  filled: 'text-[#1a1a1a] text-caption tracking-tight',
-  outlined: 'text-[#8c39fb] text-caption tracking-tight',
-  light: 'text-[#8c39fb] text-caption tracking-tight',
+  filled: 'text-text-primary text-caption tracking-tight',
+  outlined: 'text-primary text-caption tracking-tight',
+  light: 'text-primary text-caption tracking-tight',
 };
 
 /**

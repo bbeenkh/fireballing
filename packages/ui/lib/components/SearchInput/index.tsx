@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, TextInput, type TextInputProps } from 'react-native';
-import { twMerge } from 'tailwind-merge';
+import { twMerge } from '../../utils/twMerge';
+import { colorTokens } from '../../tokens';
 
 interface ISearchInputProps extends TextInputProps {
   /** 좌측 검색 아이콘 */
@@ -27,15 +28,15 @@ export function SearchInput({ icon, className, ...props }: ISearchInputProps) {
   return (
     <View
       className={twMerge(
-        'flex-row items-center bg-[#f5f5f5] rounded-md px-md h-[48px] gap-sm',
-        focused && 'border border-[#8c39fb] bg-white',
+        'flex-row items-center bg-surface-dim rounded-md px-md h-[48px] gap-sm',
+        focused && 'border border-primary bg-surface',
         className,
       )}
     >
       {icon && <View className="w-[20px] h-[20px]">{icon}</View>}
       <TextInput
-        className="flex-1 text-body-sm text-[#1a1a1a]"
-        placeholderTextColor="#888888"
+        className="flex-1 text-body-sm text-text-primary"
+        placeholderTextColor={colorTokens.textPlaceholder}
         onFocus={e => {
           setFocused(true);
           props.onFocus?.(e);

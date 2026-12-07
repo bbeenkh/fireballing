@@ -21,7 +21,7 @@ export const Default: Story = {
   render: () => (
     <Card variant="default">
       <Typography variant="h3">총 자산</Typography>
-      <Typography variant="mono">158,420,000원</Typography>
+      <Typography variant="h3">158,420,000원</Typography>
     </Card>
   ),
 };
@@ -30,7 +30,7 @@ export const Hero: Story = {
   render: () => (
     <Card variant="hero">
       <Typography variant="h2">배당 수익률</Typography>
-      <Typography variant="mono">+3.2%</Typography>
+      <Typography variant="h3">+3.2%</Typography>
       <Text className="text-caption text-on-surface-variant">
         연간 배당금 기준
       </Text>

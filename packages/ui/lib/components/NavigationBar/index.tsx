@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, Pressable, type PressableProps } from 'react-native';
-import { twMerge } from 'tailwind-merge';
+import { twMerge } from '../../utils/twMerge';
+import { colorTokens } from '../../tokens';
 
 interface INavigationBarItemProps extends PressableProps {
   /** 탭 라벨 */
@@ -39,9 +40,12 @@ interface INavigationBarProps {
 function NavigationBar({ children, className }: INavigationBarProps) {
   return (
     <View
-      className={twMerge('flex-row bg-white h-[64px] items-center', className)}
+      className={twMerge(
+        'flex-row bg-surface h-[64px] items-center',
+        className,
+      )}
       style={{
-        shadowColor: '#000',
+        shadowColor: colorTokens.textPrimary,
         shadowOffset: { width: 0, height: -2 },
         shadowOpacity: 0.1,
         shadowRadius: 4,
@@ -83,7 +87,7 @@ function NavigationBarItem({
       <Text
         className={twMerge(
           'text-[14px] font-medium',
-          active ? 'text-[#8c39fb]' : 'text-[#1a1a1a]',
+          active ? 'text-primary' : 'text-text-primary',
         )}
       >
         {label}

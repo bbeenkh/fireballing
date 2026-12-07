@@ -28,7 +28,7 @@ const cx = (...classes: (string | undefined)[]) =>
  *   - `Layout.Header`, `Layout.Body`, `Layout.Footer` 서브컴포넌트와 함께 사용한다.
  *   - Header, Footer는 별도 컴포넌트를 compound로 연결한 것이다.
  *   - max/min width는 props로 제어한다.
- *   - 기본 배경색: `bg-white`
+ *   - 기본 배경색: `bg-surface`
  * ---
  * @param children - 렌더링할 자식 요소
  * @param styleClass - 루트 요소에 추가할 className 객체
@@ -53,7 +53,7 @@ function Layout({
     <main
       data-testid={testID}
       className={cx(
-        'flex flex-col min-h-screen bg-white relative',
+        'flex flex-col min-h-screen bg-surface relative',
         styleClass?.root,
       )}
       style={{ maxWidth, minWidth }}

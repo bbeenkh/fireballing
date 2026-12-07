@@ -17,20 +17,20 @@ export const Default: Story = {
   render: () => (
     <Footer>
       <View className="flex-1 items-center py-xs">
-        <Text className="text-label-sm font-medium text-[#ff5a26]">홈</Text>
+        <Text className="text-label-sm font-medium text-primary">홈</Text>
       </View>
       <View className="flex-1 items-center py-xs">
-        <Text className="text-label-sm font-medium text-[#9e928e]">
+        <Text className="text-label-sm font-medium text-text-tertiary">
           포트폴리오
         </Text>
       </View>
       <View className="flex-1 items-center py-xs">
-        <Text className="text-label-sm font-medium text-[#9e928e]">
+        <Text className="text-label-sm font-medium text-text-tertiary">
           시뮬레이터
         </Text>
       </View>
       <View className="flex-1 items-center py-xs">
-        <Text className="text-label-sm font-medium text-[#9e928e]">
+        <Text className="text-label-sm font-medium text-text-tertiary">
           마이페이지
         </Text>
       </View>
@@ -42,20 +42,20 @@ export const ActivePortfolio: Story = {
   render: () => (
     <Footer>
       <View className="flex-1 items-center py-xs">
-        <Text className="text-label-sm font-medium text-[#9e928e]">홈</Text>
+        <Text className="text-label-sm font-medium text-text-tertiary">홈</Text>
       </View>
       <View className="flex-1 items-center py-xs">
-        <Text className="text-label-sm font-medium text-[#ff5a26]">
+        <Text className="text-label-sm font-medium text-primary">
           포트폴리오
         </Text>
       </View>
       <View className="flex-1 items-center py-xs">
-        <Text className="text-label-sm font-medium text-[#9e928e]">
+        <Text className="text-label-sm font-medium text-text-tertiary">
           시뮬레이터
         </Text>
       </View>
       <View className="flex-1 items-center py-xs">
-        <Text className="text-label-sm font-medium text-[#9e928e]">
+        <Text className="text-label-sm font-medium text-text-tertiary">
           마이페이지
         </Text>
       </View>
@@ -65,12 +65,12 @@ export const ActivePortfolio: Story = {
 
 export const CustomStyle: Story = {
   render: () => (
-    <Footer styleClass={{ root: 'bg-[#0d0b0a] border-[#261e1c]' }}>
+    <Footer styleClass={{ root: 'bg-text-primary border-outline' }}>
       <View className="flex-1 items-center py-xs">
-        <Text className="text-label-sm font-medium text-[#ff5a26]">홈</Text>
+        <Text className="text-label-sm font-medium text-primary">홈</Text>
       </View>
       <View className="flex-1 items-center py-xs">
-        <Text className="text-label-sm font-medium text-[#9e928e]">
+        <Text className="text-label-sm font-medium text-text-tertiary">
           포트폴리오
         </Text>
       </View>

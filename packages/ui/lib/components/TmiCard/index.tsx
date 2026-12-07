@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, Pressable, type PressableProps } from 'react-native';
-import { twMerge } from 'tailwind-merge';
+import { twMerge } from '../../utils/twMerge';
 
 interface ITmiCardProps extends PressableProps {
   /** 선택 상태 */
@@ -52,35 +52,35 @@ export function TmiCard({
         <View
           className={twMerge(
             'w-[24px] h-[24px] rounded-sm items-center justify-center mt-md',
-            selected ? 'bg-[#8c39fb]' : 'border-2 border-[#bfbfbf] bg-white',
+            selected ? 'bg-primary' : 'border-2 border-outline bg-surface',
           )}
         >
           {selected && (
-            <View className="w-[12px] h-[8px] border-b-2 border-l-2 border-white -rotate-45 mb-[2px]" />
+            <View className="w-[12px] h-[8px] border-b-2 border-l-2 border-on-primary -rotate-45 mb-[2px]" />
           )}
         </View>
       )}
       <View
         className={twMerge(
-          'flex-1 bg-white border rounded-md p-md gap-sm',
-          selected ? 'border-[#8c39fb]' : 'border-[#e3e3e3]',
+          'flex-1 bg-surface border rounded-md p-md gap-sm',
+          selected ? 'border-primary' : 'border-outline',
         )}
       >
-        <View className="bg-[#f5edff] rounded-full px-3 py-2 self-start">
-          <Text className="text-[#8c39fb] text-caption font-medium">{tag}</Text>
+        <View className="bg-primary-light rounded-full px-3 py-2 self-start">
+          <Text className="text-primary text-caption font-medium">{tag}</Text>
         </View>
         <Text
           className={twMerge(
             'text-body-sm',
             selected
-              ? 'text-[#1a1a1a] font-medium'
-              : 'text-[#888888] font-medium',
+              ? 'text-text-primary font-medium'
+              : 'text-text-tertiary font-medium',
           )}
         >
           {title}
         </Text>
         {preview && (
-          <Text className="text-caption text-[#888888]" numberOfLines={2}>
+          <Text className="text-caption text-text-tertiary" numberOfLines={2}>
             {preview}
           </Text>
         )}
