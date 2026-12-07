@@ -29,6 +29,14 @@ export const colorTokens = {
   textTertiary: '#c97a9e',
   /** #c97a9e · Color/Text/Sub */
   textPlaceholder: '#c97a9e',
+  /** #765a8c · 스토리보드 보조 텍스트 */
+  textSub: '#765a8c',
+  /** #e8ddf0 · 스토리보드 카드 보더 */
+  outlineSoft: '#e8ddf0',
+  /** #ac2e4b · 파괴적 동작 텍스트 */
+  danger: '#ac2e4b',
+  /** #b52e48 · 파괴적 동작 버튼 배경 */
+  dangerStrong: '#b52e48',
   /** #f5d8e1 · Color/Border */
   textDisabled: '#f5d8e1',
 } as const;

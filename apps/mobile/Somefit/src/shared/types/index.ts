@@ -1,8 +1,7 @@
 export type {
-  AuthStackParamList,
   HomeStackParamList,
-  PortfolioStackParamList,
-  SimulatorStackParamList,
-  MyPageStackParamList,
+  MyInfoStackParamList,
+  PartnerStackParamList,
+  SettingsStackParamList,
   AppTabParamList,
 } from './navigation.types';

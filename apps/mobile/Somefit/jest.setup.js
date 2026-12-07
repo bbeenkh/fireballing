@@ -4,8 +4,13 @@ jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({top: 0, bottom: 0, left: 0, right: 0}),
 }));
 
+// 테스트마다 같은 인스턴스를 돌려줘야 navigate 호출을 단언할 수 있다.
+// (jest.config의 clearMocks가 테스트 사이에 호출 기록을 비운다)
+const mockNavigation = {navigate: jest.fn(), goBack: jest.fn()};
+global.mockNavigation = mockNavigation;
+
 jest.mock('@react-navigation/native', () => ({
-  useNavigation: () => ({navigate: jest.fn(), goBack: jest.fn()}),
+  useNavigation: () => mockNavigation,
   useRoute: () => ({params: {}}),
   NavigationContainer: ({children}) => children,
   createNavigatorFactory: jest.fn(() => jest.fn(() => ({Navigator: ({children}) => children, Screen: () => null}))),
@@ -13,17 +18,30 @@ jest.mock('@react-navigation/native', () => ({
   useNavigationBuilder: jest.fn(() => ({state: {routes: [], index: 0}, navigation: {}, descriptors: {}})),
 }));
 
+// Navigator는 children을 그대로 렌더하고, Screen은 등록된 라벨/라우트명을 Text로 남긴다.
+// 실제 화면을 마운트하지 않으면서 "어떤 라우트가 어떤 순서로 등록됐는지"를 테스트할 수 있다.
+const mockScreenFactory = prefix => {
+  const React = require('react');
+  const {Text} = require('react-native');
+  return ({name, options}) =>
+    React.createElement(
+      Text,
+      {testID: `${prefix}-${name}`},
+      (options && options.tabBarLabel) || name,
+    );
+};
+
 jest.mock('@react-navigation/bottom-tabs', () => ({
   createBottomTabNavigator: () => ({
     Navigator: ({children}) => children,
-    Screen: () => null,
+    Screen: mockScreenFactory('tab'),
   }),
 }));
 
 jest.mock('@react-navigation/native-stack', () => ({
   createNativeStackNavigator: () => ({
     Navigator: ({children}) => children,
-    Screen: () => null,
+    Screen: mockScreenFactory('screen'),
   }),
 }));
 

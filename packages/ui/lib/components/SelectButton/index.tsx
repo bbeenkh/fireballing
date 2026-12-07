@@ -8,7 +8,18 @@ import {
 } from 'react-native';
 import { twMerge } from '../../utils/twMerge';
 
+/**
+ * SelectButton 변형
+ * - default = 세로 목록형 (h52, 좌측 정렬)
+ * - choice = 스토리보드의 `ChooseBtn` (h42, 중앙 정렬, 그리드/가로 배치용)
+ */
+type SelectButtonVariant = 'default' | 'choice';
+
 interface ISelectButtonProps extends PressableProps {
+  /** 버튼 변형 (기본값: 'default') */
+  variant?: SelectButtonVariant;
+  /** choice 변형의 크기. sm = h42/caption, md = h52/body-sm (기본값: 'sm') */
+  size?: 'sm' | 'md';
   /** 선택 상태 */
   selected?: boolean;
   className?: string;
@@ -30,7 +41,11 @@ interface ISelectButtonGroupProps extends ViewProps {
  *   - 선택 시 퍼플 배경 + 체크 아이콘, 미선택 시 회색 배경
  *   - 선택 상태 관리는 부모에서 처리
  *   - SelectButton.Group으로 그룹핑하여 라벨과 수직 레이아웃 제공
+ *   - variant='choice'는 스토리보드의 `ChooseBtn` 스펙(h42·중앙 정렬)으로,
+ *     성별·MBTI·직업처럼 가로/그리드로 늘어놓는 선택지에 쓴다
  * ---
+ * @param variant 버튼 변형 ('default' | 'choice')
+ * @param size choice 변형 크기 ('sm' | 'md')
  * @param selected 선택 상태
  * @param children 버튼 라벨 텍스트
  * ---
@@ -41,23 +56,37 @@ interface ISelectButtonGroupProps extends ViewProps {
  * </SelectButton.Group>
  */
 function SelectButton({
+  variant = 'default',
+  size = 'sm',
   selected,
   className,
   children,
   ...props
 }: ISelectButtonProps) {
+  const isChoice = variant === 'choice';
+
   return (
     <Pressable
       className={twMerge(
-        'rounded-md px-md py-md flex-row items-center justify-between h-[52px]',
-        selected ? 'bg-primary-light border border-primary' : 'bg-surface-dim',
+        'rounded-md flex-row items-center',
+        isChoice
+          ? `${size === 'md' ? 'h-[52px]' : 'h-[42px]'} px-xs py-[10px] justify-center`
+          : 'h-[52px] px-md py-md justify-between',
+        selected
+          ? 'bg-primary-light border border-primary'
+          : isChoice
+            ? 'bg-background'
+            : 'bg-surface-dim',
         className,
       )}
       {...props}
     >
       <Text
         className={twMerge(
-          'text-body-sm flex-1',
+          'flex-1',
+          isChoice
+            ? `text-center ${size === 'md' ? 'text-body-sm' : 'text-caption'}`
+            : 'text-body-sm',
           selected
             ? 'text-primary font-semibold'
             : 'text-text-primary font-medium',
@@ -97,5 +126,9 @@ function SelectButtonGroup({
 
 SelectButton.Group = SelectButtonGroup;
 
-export type { ISelectButtonProps, ISelectButtonGroupProps };
+export type {
+  ISelectButtonProps,
+  ISelectButtonGroupProps,
+  SelectButtonVariant,
+};
 export default SelectButton;

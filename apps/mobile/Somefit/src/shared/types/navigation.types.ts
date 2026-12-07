@@ -1,49 +1,46 @@
 import type { NavigatorScreenParams } from '@react-navigation/native';
 
 /**
- * 인증 스택 파라미터
- * - ONBOARDING = 온보딩 화면
- * - LOGIN = 로그인 화면
- * - REGISTER = 회원가입 화면
- * - TERMS = 이용약관 화면
- */
-export type AuthStackParamList = {
-  Onboarding: undefined;
-  Login: undefined;
-  Register: undefined;
-  Terms: undefined;
-};
-
-/**
- * 홈 스택 파라미터
+ * 홈 탭 스택 파라미터
+ * - Home = 홈 (내 정보 요약 · 최근 결과)
+ * - ChatContext = 대화 상황 설정
+ * - ChatRoom = 대화 화면
+ * - ChatResult = 대화 결과 리포트
  */
 export type HomeStackParamList = {
   Home: undefined;
+  ChatContext: undefined;
+  ChatRoom: undefined;
+  ChatResult: undefined;
 };
 
 /**
- * 포트폴리오 스택 파라미터
+ * 내 정보 탭 스택 파라미터
+ * - MyInfoStep1 = 1단계 (성별 · MBTI)
+ * - MyInfoStep2 = 2단계 (이름 · 생년월일 · 연애 스타일 · 직업)
  */
-export type PortfolioStackParamList = {
-  Portfolio: undefined;
+export type MyInfoStackParamList = {
+  MyInfoStep1: undefined;
+  MyInfoStep2: undefined;
 };
 
 /**
- * 시뮬레이터 스택 파라미터
+ * 상대방 정보 탭 스택 파라미터
+ * - PartnerList = 상대방 목록
+ * - PartnerAddStep1 = 추가 1단계 (성별 · MBTI)
+ * - PartnerAddStep2 = 추가 2단계 (이름 · 생년월일 · 연애 스타일 · 직업)
  */
-export type SimulatorStackParamList = {
-  Simulator: undefined;
+export type PartnerStackParamList = {
+  PartnerList: undefined;
+  PartnerAddStep1: undefined;
+  PartnerAddStep2: undefined;
 };
 
 /**
- * 마이페이지 스택 파라미터
- * - MY_PAGE = 마이페이지 메인
- * - EDIT_PROFILE = 프로필 수정
- * - SETTINGS = 설정
+ * 설정 탭 스택 파라미터
+ * - Settings = 설정 (테마 · 데이터 초기화 · 앱 정보)
  */
-export type MyPageStackParamList = {
-  MyPage: undefined;
-  EditProfile: undefined;
+export type SettingsStackParamList = {
   Settings: undefined;
 };
 
@@ -52,7 +49,7 @@ export type MyPageStackParamList = {
  */
 export type AppTabParamList = {
   HomeTab: NavigatorScreenParams<HomeStackParamList>;
-  PortfolioTab: NavigatorScreenParams<PortfolioStackParamList>;
-  SimulatorTab: NavigatorScreenParams<SimulatorStackParamList>;
-  MyPageTab: NavigatorScreenParams<MyPageStackParamList>;
+  MyInfoTab: NavigatorScreenParams<MyInfoStackParamList>;
+  PartnerTab: NavigatorScreenParams<PartnerStackParamList>;
+  SettingsTab: NavigatorScreenParams<SettingsStackParamList>;
 };

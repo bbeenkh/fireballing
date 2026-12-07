@@ -447,3 +447,111 @@ export function IconFlame({
     </Svg>
   );
 }
+
+/**
+ * # IconUser
+ * ---
+ * - 간단설명: 사람 1명 아이콘 (내 정보 탭)
+ * ---
+ * @param size - 아이콘 크기 (기본 24)
+ * @param color - 아이콘 색상 (기본 currentColor)
+ * ---
+ * @example
+ * <IconUser size={24} color={colorTokens.primary} />
+ */
+export function IconUser({
+  size = 24,
+  color = 'currentColor',
+  ...props
+}: IconProps) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...props}>
+      <Path
+        d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"
+        stroke={color}
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <Path
+        d="M12 11a4 4 0 100-8 4 4 0 000 8z"
+        stroke={color}
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
+
+/**
+ * # IconUsers
+ * ---
+ * - 간단설명: 사람 2명 아이콘 (상대방 정보 탭)
+ * ---
+ * @param size - 아이콘 크기 (기본 24)
+ * @param color - 아이콘 색상 (기본 currentColor)
+ * ---
+ * @example
+ * <IconUsers size={24} color={colorTokens.primary} />
+ */
+export function IconUsers({
+  size = 24,
+  color = 'currentColor',
+  ...props
+}: IconProps) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...props}>
+      <Path
+        d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"
+        stroke={color}
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <Path
+        d="M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"
+        stroke={color}
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}
+
+/**
+ * # IconSettings
+ * ---
+ * - 간단설명: 톱니바퀴 설정 아이콘 (설정 탭)
+ * ---
+ * @param size - 아이콘 크기 (기본 24)
+ * @param color - 아이콘 색상 (기본 currentColor)
+ * ---
+ * @example
+ * <IconSettings size={24} color={colorTokens.primary} />
+ */
+export function IconSettings({
+  size = 24,
+  color = 'currentColor',
+  ...props
+}: IconProps) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...props}>
+      <Path
+        d="M12 15a3 3 0 100-6 3 3 0 000 6z"
+        stroke={color}
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <Path
+        d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 008.6 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 8.6a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"
+        stroke={color}
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  );
+}

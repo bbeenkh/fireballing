@@ -1,5 +1,6 @@
 module.exports = {
   preset: '@react-native/jest-preset',
+  clearMocks: true,
   setupFiles: ['./jest.setup.js'],
   testPathIgnorePatterns: ['/node_modules/', '/e2e/'],
   moduleNameMapper: {

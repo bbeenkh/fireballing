@@ -42,6 +42,9 @@ export {
   IconEdit,
   IconPortfolio,
   IconFlame,
+  IconUser,
+  IconUsers,
+  IconSettings,
 } from './assets/icons';
 
 // Utils

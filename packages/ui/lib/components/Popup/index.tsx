@@ -27,6 +27,10 @@ interface IPopupProps {
   cancelLabel?: string;
   /** 취소 콜백 */
   onCancel?: () => void;
+  /** 확인 버튼 톤. 'danger'는 데이터 삭제 등 되돌릴 수 없는 동작에 쓴다 (기본값: 'default') */
+  tone?: 'default' | 'danger';
+  /** 제목·본문 정렬 (기본값: 'center') */
+  align?: 'center' | 'left';
   className?: string;
 }
 
@@ -46,6 +50,8 @@ interface IPopupProps {
  * @param onConfirm 확인 콜백
  * @param cancelLabel 취소 버튼 라벨
  * @param onCancel 취소 콜백
+ * @param tone 확인 버튼 톤 ('default' | 'danger')
+ * @param align 제목·본문 정렬 ('center' | 'left')
  * ---
  * @example
  * <Popup
@@ -66,9 +72,12 @@ export function Popup({
   onConfirm,
   cancelLabel,
   onCancel,
+  tone = 'default',
+  align = 'center',
   className,
 }: IPopupProps) {
   const isDual = cancelLabel != null;
+  const alignClass = align === 'left' ? 'text-left' : 'text-center';
 
   return (
     <Modal
@@ -89,17 +98,34 @@ export function Popup({
           onPress={e => e.stopPropagation()}
         >
           {title && (
-            <Text className="text-subtitle font-bold text-text-primary text-center mb-md">
+            <Text
+              className={twMerge(
+                'text-subtitle font-bold text-text-primary mb-md',
+                alignClass,
+              )}
+            >
               {title}
             </Text>
           )}
           {message && (
-            <Text className="text-body-sm text-text-tertiary text-center mb-gutter">
+            <Text
+              className={twMerge(
+                'text-body-sm text-text-tertiary mb-gutter',
+                alignClass,
+              )}
+            >
               {message}
             </Text>
           )}
           {children && (
-            <View className="items-center mb-gutter">{children}</View>
+            <View
+              className={twMerge(
+                'mb-gutter',
+                align === 'left' ? 'items-start' : 'items-center',
+              )}
+            >
+              {children}
+            </View>
           )}
           <View className={isDual ? 'flex-row gap-sm' : ''}>
             {isDual && (
@@ -114,7 +140,8 @@ export function Popup({
             )}
             <Pressable
               className={twMerge(
-                'bg-primary rounded-md h-[48px] items-center justify-center active:opacity-80',
+                'rounded-md h-[48px] items-center justify-center active:opacity-80',
+                tone === 'danger' ? 'bg-danger-strong' : 'bg-primary',
                 isDual ? 'flex-1' : 'w-full',
               )}
               onPress={onConfirm ?? onClose}
