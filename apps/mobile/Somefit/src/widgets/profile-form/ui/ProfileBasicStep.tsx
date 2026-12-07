@@ -64,7 +64,10 @@ export function ProfileBasicStep({
           value={mbti}
           onChange={setMbti}
         />
-        <Typography variant="caption" className="w-full text-center text-text-secondary">
+        <Typography
+          variant="caption"
+          className="w-full text-center text-text-secondary"
+        >
           모름 · 2문항으로 찾기
         </Typography>
       </View>

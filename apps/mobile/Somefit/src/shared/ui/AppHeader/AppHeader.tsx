@@ -73,9 +73,7 @@ export function AppHeader({
         ) : null}
       </View>
 
-      <View
-        className={title ? 'flex-1 items-center' : 'flex-1 items-start'}
-      >
+      <View className={title ? 'flex-1 items-center' : 'flex-1 items-start'}>
         {title ? (
           <>
             <Typography variant="detail" className="text-text-primary">

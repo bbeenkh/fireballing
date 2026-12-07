@@ -9,7 +9,12 @@ import type { HomeStackParamList } from '@/shared/types';
 
 /** 퍼블리싱용 예시 대화 (스토리보드 05-chat-dm 기준) */
 const SAMPLE_MESSAGES: IChatMessageItem[] = [
-  { id: '1', text: '오늘 카페 분위기 진짜 좋다 ☺️', time: '오후 3:18', mine: false },
+  {
+    id: '1',
+    text: '오늘 카페 분위기 진짜 좋다 ☺️',
+    time: '오후 3:18',
+    mine: false,
+  },
   {
     id: '2',
     text: '그러게. 서연이 좋아할 것 같아서 골랐어.',

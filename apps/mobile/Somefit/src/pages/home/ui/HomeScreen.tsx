@@ -12,7 +12,10 @@ import {
 import { withLayout } from '@/shared/ui/ScreenLayout';
 import { AppHeader } from '@/shared/ui/AppHeader';
 import type { AppTabParamList, HomeStackParamList } from '@/shared/types';
-import type { IMyProfileSummary, IRecentResultSummary } from '../types/home.types';
+import type {
+  IMyProfileSummary,
+  IRecentResultSummary,
+} from '../types/home.types';
 
 /**
  * HomeScreen Props
@@ -84,7 +87,10 @@ function HomeScreenBase({ profile, recentResult }: IHomeScreenProps) {
             </View>
 
             <View className="w-full gap-sm">
-              <Typography variant="caption" className="w-full text-text-secondary">
+              <Typography
+                variant="caption"
+                className="w-full text-text-secondary"
+              >
                 {`${profile.mbti}와 잘 맞는 유형`}
               </Typography>
               <View className="w-full flex-row items-center gap-sm">
@@ -109,7 +115,10 @@ function HomeScreenBase({ profile, recentResult }: IHomeScreenProps) {
               <Typography variant="caption" className="w-full">
                 아직 등록된 정보가 없어요
               </Typography>
-              <Typography variant="caption" className="w-full text-text-secondary">
+              <Typography
+                variant="caption"
+                className="w-full text-text-secondary"
+              >
                 기본 정보를 등록해야 채팅이 가능해요.
               </Typography>
             </View>
@@ -139,7 +148,10 @@ function HomeScreenBase({ profile, recentResult }: IHomeScreenProps) {
               <Typography variant="detail" className="mt-1.5">
                 {`${recentResult.partnerMbti} · ${recentResult.partnerName}`}
               </Typography>
-              <Typography variant="caption" className="mt-1 text-text-secondary">
+              <Typography
+                variant="caption"
+                className="mt-1 text-text-secondary"
+              >
                 {recentResult.context}
               </Typography>
             </View>
@@ -162,7 +174,10 @@ function HomeScreenBase({ profile, recentResult }: IHomeScreenProps) {
               <Typography variant="body" className="flex-1">
                 연애 스타일 정보 등록하기
               </Typography>
-              <Typography variant="caption" className="text-text-secondary underline">
+              <Typography
+                variant="caption"
+                className="text-text-secondary underline"
+              >
                 보기
               </Typography>
             </View>

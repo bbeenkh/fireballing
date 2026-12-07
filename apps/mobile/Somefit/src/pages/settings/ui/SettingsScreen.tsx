@@ -30,8 +30,16 @@ const THEME_OPTIONS: ReadonlyArray<{
   label: string;
   description: string;
 }> = [
-  { value: THEME_MODE.WHITE, label: '화이트', description: '밝은 화면으로 사용' },
-  { value: THEME_MODE.DARK, label: '다크', description: '어두운 화면으로 사용' },
+  {
+    value: THEME_MODE.WHITE,
+    label: '화이트',
+    description: '밝은 화면으로 사용',
+  },
+  {
+    value: THEME_MODE.DARK,
+    label: '다크',
+    description: '어두운 화면으로 사용',
+  },
   {
     value: THEME_MODE.SYSTEM,
     label: '시스템',

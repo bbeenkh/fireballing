@@ -45,7 +45,9 @@ describe('ChatRoomScreen', () => {
   });
 
   it('대화가 끝나면 상태 문구도 완료 문구로 바뀐다', async () => {
-    const { getByText, queryByText } = await render(<ChatRoomScreen completed />);
+    const { getByText, queryByText } = await render(
+      <ChatRoomScreen completed />,
+    );
 
     expect(getByText('대화가 완료되었어요')).toBeTruthy();
     expect(queryByText('서로의 취향을 알아가는 중')).toBeNull();

@@ -15,7 +15,13 @@ import { MyInfoStep2Screen } from '@/pages/my-info-step2';
 
 describe('프로필 입력 플로우 화면', () => {
   it.each([
-    ['상대방 1단계', PartnerAddStep1Screen, '상대방을 알려주세요', '다음', 'PartnerAddStep2'],
+    [
+      '상대방 1단계',
+      PartnerAddStep1Screen,
+      '상대방을 알려주세요',
+      '다음',
+      'PartnerAddStep2',
+    ],
     [
       '상대방 2단계',
       PartnerAddStep2Screen,
@@ -23,7 +29,13 @@ describe('프로필 입력 플로우 화면', () => {
       '상대방 정보 저장',
       'PartnerList',
     ],
-    ['내 정보 1단계', MyInfoStep1Screen, '나를 알려주세요', '다음', 'MyInfoStep2'],
+    [
+      '내 정보 1단계',
+      MyInfoStep1Screen,
+      '나를 알려주세요',
+      '다음',
+      'MyInfoStep2',
+    ],
     [
       '내 정보 2단계',
       MyInfoStep2Screen,

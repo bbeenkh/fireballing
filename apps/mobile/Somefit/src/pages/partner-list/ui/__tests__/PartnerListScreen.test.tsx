@@ -14,13 +14,17 @@ describe('PartnerListScreen', () => {
 
     expect(getByText('등록된 상대방 0명')).toBeTruthy();
     expect(getByText('아직 등록된 정보가 없어요')).toBeTruthy();
-    expect(getByText('기본 정보를 1개 이상 등록해야 채팅이 가능해요.')).toBeTruthy();
+    expect(
+      getByText('기본 정보를 1개 이상 등록해야 채팅이 가능해요.'),
+    ).toBeTruthy();
     expect(getByText('상대방 정보 등록하기')).toBeTruthy();
   });
 
   it('등록된 상대방이 있으면 이름과 MBTI를 카드로 보여준다', async () => {
     const { getByText, queryByText } = await render(
-      <PartnerListScreen partners={[{ id: '1', name: '서연', mbti: 'ENFP' }]} />,
+      <PartnerListScreen
+        partners={[{ id: '1', name: '서연', mbti: 'ENFP' }]}
+      />,
     );
 
     expect(getByText('등록된 상대방 1명')).toBeTruthy();
