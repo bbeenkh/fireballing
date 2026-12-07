@@ -4,6 +4,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NavigationContainer } from '@react-navigation/native';
 import codePush from '@revopush/react-native-code-push';
 import Config from 'react-native-config';
+import BootSplash from 'react-native-bootsplash';
 import { QueryProvider } from './src/app/providers/QueryProvider';
 import { useAuthStore } from './src/entities/auth';
 import { navigationRef } from './src/shared/lib';
@@ -32,6 +33,7 @@ Sentry.init({
  * - 제약사항 및 특이사항:
  *   - useAuthStore.initialize()로 토큰 복원 후 인증 상태 자동 분기
  *   - navigationRef로 React 외부 명령형 네비게이션 지원
+ *   - 네비게이션 준비 완료 시 부트 스플래시를 페이드 아웃으로 제거
  */
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -44,7 +46,10 @@ function App() {
     <SafeAreaProvider>
       <QueryProvider>
         <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-        <NavigationContainer ref={navigationRef}>
+        <NavigationContainer
+          ref={navigationRef}
+          onReady={() => BootSplash.hide({ fade: true })}
+        >
           <RootNavigator />
         </NavigationContainer>
       </QueryProvider>
