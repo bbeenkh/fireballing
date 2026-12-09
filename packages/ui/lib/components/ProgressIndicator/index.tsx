@@ -31,10 +31,7 @@ export function ProgressIndicator({
 
   return (
     <View
-      className={twMerge(
-        'h-[4px] w-full bg-text-disabled',
-        className,
-      )}
+      className={twMerge('h-[4px] w-full bg-text-disabled', className)}
       {...props}
     >
       <View

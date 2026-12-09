@@ -8,7 +8,8 @@ import React from 'react';
 type ViewProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'style'> & {
   className?: string;
   /** RN은 style 배열을 허용한다 — DOM에 넘기기 전에 합친다 */
-  style?: React.CSSProperties | (React.CSSProperties | false | null | undefined)[];
+  style?:
+    React.CSSProperties | (React.CSSProperties | false | null | undefined)[];
   /** RN 전용 접근성 props — aria-hidden으로 변환한다 */
   accessibilityElementsHidden?: boolean;
   importantForAccessibility?: string;
@@ -31,7 +32,9 @@ type TextInputProps = React.InputHTMLAttributes<HTMLInputElement> & {
 };
 
 /** RN style 배열을 DOM style 객체 하나로 합친다 */
-const flattenStyle = (style: ViewProps['style']): React.CSSProperties | undefined =>
+const flattenStyle = (
+  style: ViewProps['style'],
+): React.CSSProperties | undefined =>
   Array.isArray(style) ? Object.assign({}, ...style.filter(Boolean)) : style;
 
 export const View = React.forwardRef<HTMLDivElement, ViewProps>(

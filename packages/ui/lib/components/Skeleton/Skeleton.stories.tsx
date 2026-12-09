@@ -66,7 +66,9 @@ export const ProfileCard: Story = {
         style={{ width: 390 }}
         className="gap-gutter rounded-lg border border-outline-soft bg-surface p-gutter"
       >
-        <Text className="text-subtitle text-text-primary">프로필 카드 로딩</Text>
+        <Text className="text-subtitle text-text-primary">
+          프로필 카드 로딩
+        </Text>
         <View className="flex-row items-center gap-3.5">
           <Skeleton shape="circle" width={48} />
           <View className="flex-1 gap-2.5">
@@ -98,12 +100,11 @@ export const List: Story = {
         style={{ width: 390 }}
         className="gap-gutter rounded-lg border border-outline-soft bg-surface p-gutter"
       >
-        <Text className="text-subtitle text-text-primary">상대방 목록 로딩</Text>
+        <Text className="text-subtitle text-text-primary">
+          상대방 목록 로딩
+        </Text>
         {[132, 112, 144].map(nameWidth => (
-          <View
-            key={nameWidth}
-            className="flex-row items-center gap-3 py-sm"
-          >
+          <View key={nameWidth} className="flex-row items-center gap-3 py-sm">
             <Skeleton shape="circle" width={40} />
             <View className="flex-1 gap-2.5">
               <Skeleton width={nameWidth} height={14} />
