@@ -28,5 +28,18 @@ export const Svg = ({ children, ...props }: SvgProps) => (
 
 export const Path = (props: PathProps) => <path {...props} />;
 
+type RectProps = React.SVGAttributes<SVGRectElement> & {
+  x?: number | string;
+  y?: number | string;
+  width?: number | string;
+  height?: number | string;
+  rx?: number | string;
+  fill?: string;
+  stroke?: string;
+  strokeWidth?: number | string;
+};
+
+export const Rect = (props: RectProps) => <rect {...props} />;
+
 export default Svg;
-export type { SvgProps, PathProps };
+export type { SvgProps, PathProps, RectProps };

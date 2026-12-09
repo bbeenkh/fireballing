@@ -18,6 +18,7 @@ export { default as SocialLoginButton } from './components/SocialLoginButton';
 export { default as NavigationBar } from './components/NavigationBar';
 export { default as ProgressIndicator } from './components/ProgressIndicator';
 export { default as StepIndicator } from './components/StepIndicator';
+export { default as Skeleton } from './components/Skeleton';
 export { default as Accordion } from './components/Accordion';
 export { default as SearchInput } from './components/SearchInput';
 export { default as Textarea } from './components/Textarea';

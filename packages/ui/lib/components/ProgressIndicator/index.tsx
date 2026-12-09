@@ -14,7 +14,8 @@ interface IProgressIndicatorProps extends ViewProps {
  * - 간단설명: 가입 등 단계별 진행률 바 컴포넌트
  * - 제약사항 및 특이사항:
  *   - progress 값은 0~100 사이
- *   - 높이 4px, 퍼플 색상 진행 바
+ *   - 피그마 `join_indicator_001`(81:585) 기준: 높이 4px, 각진 모서리
+ *   - 트랙 `text-disabled`(#f5d8e1) + 진행 `primary`(#8b5fa0)
  * ---
  * @param progress 진행률 (0~100)
  * ---
@@ -31,13 +32,13 @@ export function ProgressIndicator({
   return (
     <View
       className={twMerge(
-        'h-[4px] bg-text-disabled rounded-full w-full',
+        'h-[4px] w-full bg-text-disabled',
         className,
       )}
       {...props}
     >
       <View
-        className="h-full bg-primary rounded-full"
+        className="h-full bg-primary"
         style={{ width: `${clampedProgress}%` }}
       />
     </View>

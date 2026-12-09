@@ -23,6 +23,8 @@ export const colorTokens = {
   surfaceDim: '#f6ebfa',
   /** #f5d8e1 · Color/Border */
   outline: '#f5d8e1',
+  /** #c97a9e · Color/Border/Variant */
+  outlineVariant: '#c97a9e',
   /** #5b2e8a · Color/Text/Main */
   textPrimary: '#5b2e8a',
   /** #c97a9e · Color/Text/Sub */

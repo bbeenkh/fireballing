@@ -20,6 +20,7 @@
     /* Border */
     --color-outline: #f5d8e1;
     --color-outline-variant: #c97a9e;
+    --color-outline-soft: #e8ddf0;
 
     /* Text */
     --color-text-primary: #5b2e8a;
@@ -27,16 +28,23 @@
     --color-text-tertiary: #c97a9e;
     --color-text-muted: #c97a9e;
     --color-text-placeholder: #c97a9e;
+    --color-text-sub: #765a8c;
     --color-text-disabled: #f5d8e1;
 
     /* Semantic */
     --color-error: #ff1744;
+    --color-danger: #ac2e4b;
+    --color-danger-strong: #b52e48;
     --color-on-error: #ffffff;
     --color-info: #2979ff;
 
     /* ===== Brand (외부 서비스 고정색) ===== */
     --color-kakao: #fee500;
     --color-apple: #1b1b1b;
+
+    /* ===== 스켈레톤 로딩 블록 ===== */
+    --color-skeleton: #e5daef;
+    --color-skeleton-soft: #eee7f4;
 
     /* ===== 유형 뱃지 ===== */
     --color-badge-galaxy: #517be1;

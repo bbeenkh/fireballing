@@ -92,7 +92,7 @@ export function Popup({
       >
         <Pressable
           className={twMerge(
-            'bg-surface rounded-xl w-[300px] p-gutter',
+            'bg-surface rounded-md w-[300px] px-gutter py-7',
             className,
           )}
           onPress={e => e.stopPropagation()}
@@ -130,23 +130,23 @@ export function Popup({
           <View className={isDual ? 'flex-row gap-sm' : ''}>
             {isDual && (
               <Pressable
-                className="flex-1 bg-surface-dim rounded-md h-[48px] items-center justify-center active:bg-text-disabled"
+                className="flex-1 bg-surface-dim rounded-default h-[48px] items-center justify-center active:bg-text-disabled"
                 onPress={onCancel ?? onClose}
               >
-                <Text className="text-body-sm font-bold text-text-primary">
+                <Text className="text-body-sm font-semibold text-text-primary">
                   {cancelLabel}
                 </Text>
               </Pressable>
             )}
             <Pressable
               className={twMerge(
-                'rounded-md h-[48px] items-center justify-center active:opacity-80',
+                'rounded-default h-[48px] items-center justify-center active:opacity-80',
                 tone === 'danger' ? 'bg-danger-strong' : 'bg-primary',
                 isDual ? 'flex-1' : 'w-full',
               )}
               onPress={onConfirm ?? onClose}
             >
-              <Text className="text-body-sm font-bold text-on-primary">
+              <Text className="text-body-sm font-semibold text-on-primary">
                 {confirmLabel}
               </Text>
             </Pressable>
